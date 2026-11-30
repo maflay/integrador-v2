@@ -42,7 +42,9 @@ premio.addEventListener("input", (e) => {
 });
 
 let user = inforUser();
-console.log(location.origin);
+console.log(
+  `${location.origin}/dinamicas/promocion-premio-vale-mas/charge_imagen.php`,
+);
 
 async function uploadBuild(nombre, hora, fecha, usuario) {
   const file = _foto_factu_.files[0];
