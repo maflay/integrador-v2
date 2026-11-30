@@ -84,7 +84,7 @@ $MAX_SIZE = 1500;
 $QUALITY_WEBP = 80; // Rango válido: 0 a 100
 
 $publicHtml = dirname(__DIR__, 2);
-$subPath = "/uploads/img_promos/promo_vale_mas/";
+$subPath = "/integrador-v2/uploads/img_promos/promo_vale_mas/";
 $dirFs = $publicHtml . $subPath;
 
 if (!is_dir($dirFs) && !mkdir($dirFs, 0755, true)) {
