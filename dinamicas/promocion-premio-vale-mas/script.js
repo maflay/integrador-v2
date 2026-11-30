@@ -2,6 +2,7 @@ window.addEventListener("load", () => {
   document.getElementById("loader").style.display = "none";
 });
 
+
 let nombre = document.getElementById("nombre");
 let cedula = document.getElementById("cedula");
 let casino = document.getElementById("casino");
@@ -13,7 +14,9 @@ let num_maqui = document.getElementById("num_maqui");
 let loader = document.getElementById("loader");
 let promocion = "Tu premio vale Más";
 let btn_send_pvm = document.getElementById("btn_send_pvm");
-let url = "https://script.google.com/macros/s/AKfycbx8u085SJYtVJqt3sOIFmacbqi-GQaOVteo1iADPNT30qv2Gi2tPj4drOfZC0ATOK0nBA/exec";
+let _foto_factu_ = document.getElementById("_foto_factu_");
+let url =
+  "https://script.google.com/macros/s/AKfycbx8u085SJYtVJqt3sOIFmacbqi-GQaOVteo1iADPNT30qv2Gi2tPj4drOfZC0ATOK0nBA/exec";
 
 const formatoPesos_monto_efectivo = new Intl.NumberFormat("es-CO", {
   style: "currency",
@@ -41,11 +44,40 @@ premio.addEventListener("input", (e) => {
 
 let user = inforUser();
 
+async function uploadBuild(nombre,hora,fecha,usuario) {
+  const file = _foto_factu_.files[0];
+  if (!file) return "";
+
+  const fd = new FormData();
+
+  fd.append("build", file);
+  fd.append("nombre", nombre);
+  fd.append("hora", hora);
+  fd.append("fecha", fecha);
+  fd.append("usuario", usuario);
+
+  const res = await fetch(
+    `${location.origin}/dinamicas/promocion-premio-vale-mas/charge_imagen.php`,
+    {
+      method: "POST",
+      body: fd,
+    },
+  );
+
+  const data = await res.json();
+
+  if (data.status !== "success") {
+    throw new Error(data.mensaje || "Error subiendo imagen");
+  }
+
+  return data.url;
+}
+
 btn_send_pvm.addEventListener("click", () => {
   handleSendInfo();
 });
 
-function handleSendInfo() {
+async function handleSendInfo() {
   if (
     cedula.value == "" ||
     nombre.value == "" ||
@@ -75,6 +107,8 @@ function handleSendInfo() {
   });
 
   const [fecha, hora] = fechaCompleta.split(", ");
+  loader.style.display = "flex";
+  const imgFactu = await uploadBuild(nombre.value,hora,fecha,user.Nombre);
 
   let data_body = {
     tipo: "dinamica",
@@ -89,9 +123,8 @@ function handleSendInfo() {
     Premio: premio.value,
     Num_maquina: num_maqui.value,
     Usuario: user.Nombre,
+    Imagen_Build: imgFactu
   };
-
-  loader.style.display = "flex";
 
   fetch(url, {
     method: "POST",
@@ -108,6 +141,7 @@ function handleSendInfo() {
       val_bono.value = "";
       premio.value = "";
       num_maqui.value = "";
+      _foto_factu_.value = "";
       loader.style.display = "none";
       Swal.fire({
         icon: "success",
