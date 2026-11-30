@@ -69,9 +69,10 @@ function handleSendGC() {
     .then((res) => res.text())
     .then(() => {
       nombre.value = "";
-      cedula.value = "";
+      casino.value = "";
       categoria.value = "";
       cedula.value = "";
+      bono.value = "";
       loader.style.display = "none";
       Swal.fire({
         icon: "success",

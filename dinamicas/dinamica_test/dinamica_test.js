@@ -2,7 +2,6 @@ window.addEventListener("load", () => {
   document.getElementById("loader").style.display = "none";
 });
 
-
 let nombre = document.getElementById("nombre");
 let cedula = document.getElementById("cedula");
 let casino = document.getElementById("casino");
@@ -43,8 +42,9 @@ premio.addEventListener("input", (e) => {
 });
 
 let user = inforUser();
+console.log(location.origin);
 
-async function uploadBuild(nombre,hora,fecha,usuario) {
+async function uploadBuild(nombre, hora, fecha, usuario) {
   const file = _foto_factu_.files[0];
   if (!file) return "";
 
@@ -108,7 +108,7 @@ async function handleSendInfo() {
 
   const [fecha, hora] = fechaCompleta.split(", ");
   loader.style.display = "flex";
-  // const imgFactu = await uploadBuild(nombre.value,hora,fecha,user.Nombre);
+  const imgFactu = await uploadBuild(nombre.value, hora, fecha, user.Nombre);
 
   let data_body = {
     tipo: "dinamica",
@@ -123,36 +123,39 @@ async function handleSendInfo() {
     Premio: premio.value,
     Num_maquina: num_maqui.value,
     Usuario: user.Nombre,
-    // Imagen_Build: imgFactu
+    Imagen_Build: imgFactu,
   };
 
-  fetch(url, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(data_body),
-  })
-    .then((res) => res.text())
-    .then(() => {
-      nombre.value = "";
-      cedula.value = "";
-      casino.value = "";
-      categoria.value = "";
-      num_bono.value = "";
-      val_bono.value = "";
-      premio.value = "";
-      num_maqui.value = "";
-      _foto_factu_.value = "";
-      loader.style.display = "none";
-      Swal.fire({
-        icon: "success",
-        title: "Envió Exitoso",
-      });
-    })
-    .catch((err) => {
-      loader.style.display = "none";
-      Swal.fire({
-        icon: "error",
-        title: "Error en el Envió",
-      });
-    });
+  console.log(data_body);
+  return;
+
+  // fetch(url, {
+  //   method: "POST",
+  //   mode: "no-cors",
+  //   body: JSON.stringify(data_body),
+  // })
+  //   .then((res) => res.text())
+  //   .then(() => {
+  //     nombre.value = "";
+  //     cedula.value = "";
+  //     casino.value = "";
+  //     categoria.value = "";
+  //     num_bono.value = "";
+  //     val_bono.value = "";
+  //     premio.value = "";
+  //     num_maqui.value = "";
+  //     _foto_factu_.value = "";
+  //     loader.style.display = "none";
+  //     Swal.fire({
+  //       icon: "success",
+  //       title: "Envió Exitoso",
+  //     });
+  //   })
+  //   .catch((err) => {
+  //     loader.style.display = "none";
+  //     Swal.fire({
+  //       icon: "error",
+  //       title: "Error en el Envió",
+  //     });
+  //   });
 }
