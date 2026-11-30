@@ -108,7 +108,7 @@ async function handleSendInfo() {
 
   const [fecha, hora] = fechaCompleta.split(", ");
   loader.style.display = "flex";
-  const imgFactu = await uploadBuild(nombre.value,hora,fecha,user.Nombre);
+  // const imgFactu = await uploadBuild(nombre.value,hora,fecha,user.Nombre);
 
   let data_body = {
     tipo: "dinamica",
