@@ -123,7 +123,7 @@ async function handleSendInfo() {
     Premio: premio.value,
     Num_maquina: num_maqui.value,
     Usuario: user.Nombre,
-    Imagen_Build: imgFactu
+    // Imagen_Build: imgFactu
   };
 
   fetch(url, {
