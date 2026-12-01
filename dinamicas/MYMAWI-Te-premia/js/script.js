@@ -193,17 +193,13 @@ function mostrarPremio(categoria) {
     Swal.fire({
       icon: "success",
       title: "Felicidades eres un ganador.",
-      text: `Felicidades ganaste un premio de $${premios[
-        categoria
-      ].toLocaleString()} en Dinero Promocional.`,
+      text: `Felicidades ganaste premio en Dinero Promocional.`,
       customClass: {
         popup: "mi-popup",
         title: "mi-titulo",
       },
     });
-    valganado.innerHTML = `<div style="text-align: center; font-size: 16px">Felicidades ganaste un premio de $${premios[
-      categoria
-    ].toLocaleString()} en Dinero Promocional, con categoria ${cate}</div>`;
+    valganado.innerHTML = `<div style="text-align: center; font-size: 16px">Felicidades ganaste un premio en Dinero Promocional, con categoria ${cate}</div>`;
 
     valBono.innerHTML =
       '<div style="display: flex;gap: 30px;"><div class="content-btn-enviar"><button onclick="reiniciar()" class="btn-dados">Reiniciar</button></div><div class="content-btn-enviar"><input class="form-control" id="valBono" type="text" placeholder="# bono." /></div><div class="content-btn-enviar"><button onclick="HandleSend()" id="enviarForm" class="btn-dados">Enviar</button></div></div>';
