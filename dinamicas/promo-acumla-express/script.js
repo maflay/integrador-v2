@@ -846,14 +846,14 @@ async function actualizarRegistro(
   });
   const [fecha, hora] = fechaCompleta.split(", ");
 
-  if (hora > horaMax) {
-    Swal.fire({
-      icon: "warning",
-      title: "Operación incompleta",
-      html: "No puedes completa la operacion, estas fuera del horario",
-    });
-    return;
-  }
+  // if (hora > horaMax) {
+  //   Swal.fire({
+  //     icon: "warning",
+  //     title: "Operación incompleta",
+  //     html: "No puedes completa la operacion, estas fuera del horario",
+  //   });
+  //   return;
+  // }
 
   loader.style.display = "flex";
   const nuevoBono = document.getElementById(`input-bono-${index}`).value.trim();

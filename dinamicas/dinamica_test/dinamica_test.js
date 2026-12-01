@@ -15,8 +15,7 @@ let promocion = "Tu premio vale Más";
 let btn_send_pvm = document.getElementById("btn_send_pvm");
 let _foto_factu_ = document.getElementById("_foto_factu_");
 let url =
-  "https://script.google.com/macros/s/AKfycbxOip4ceE4fbYSSNfcfkgkO1MJsK3LLoB5uFAzf7b-sI2DdcXJGHSVU_ihRW_AvBPJWIw/exec";
-
+  "https://script.google.com/macros/s/AKfycbyylImzKUMlvut_Ox6KtnafUanz8JS9INrSRV75NvLRdl299NNmbLIJr36vnwcAxoHmgg/exec";
 const formatoPesos_monto_efectivo = new Intl.NumberFormat("es-CO", {
   style: "currency",
   currency: "COP",
@@ -159,14 +158,15 @@ async function uploadBuild(nombre, hora, fecha, usuario) {
 //   //   });
 // }
 
-
 // Convierte un File a cadena Base64 pura (sin el prefijo data:image/...;base64,)
 function archivoABase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
       const resultado = String(reader.result);
-      const base64 = resultado.includes(",") ? resultado.split(",")[1] : resultado;
+      const base64 = resultado.includes(",")
+        ? resultado.split(",")[1]
+        : resultado;
       resolve(base64);
     };
     reader.onerror = () => reject(new Error("No se pudo leer la imagen"));
