@@ -199,7 +199,7 @@ function mostrarPremio(categoria) {
         title: "mi-titulo",
       },
     });
-    valganado.innerHTML = `<div style="text-align: center; font-size: 16px">Felicidades ganaste un premio en Dinero Promocional, con categoria ${cate}</div>`;
+    valganado.innerHTML = `<div style="text-align: center; font-size: 16px">Felicidades ganaste un premio en Dinero Promocional, con categoria ${cate}, validar tabla de premios <a target="_black" href="/dinamicas/MYMAWI-Te-premia/documents/Comunicado_MyMawi_te_premia.pdf" style="color: red">Comunicado</a> </div>`;
 
     valBono.innerHTML =
       '<div style="display: flex;gap: 30px;"><div class="content-btn-enviar"><button onclick="reiniciar()" class="btn-dados">Reiniciar</button></div><div class="content-btn-enviar"><input class="form-control" id="valBono" type="text" placeholder="# bono." /></div><div class="content-btn-enviar"><button onclick="HandleSend()" id="enviarForm" class="btn-dados">Enviar</button></div></div>';
