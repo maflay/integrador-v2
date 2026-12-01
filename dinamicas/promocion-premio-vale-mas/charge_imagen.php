@@ -83,7 +83,7 @@ if (!in_array($mime, $allowed, true)) {
 $MAX_SIZE = 1500;
 $QUALITY_WEBP = 80;
 
-$publicHtml = dirname(__DIR__, 3);
+$publicHtml = dirname(__DIR__, 2);
 $subPath = "/uploads/img_promos/promo_vale_mas/";
 $dirFs = $publicHtml . $subPath;
 

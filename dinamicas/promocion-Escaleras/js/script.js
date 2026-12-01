@@ -1,7 +1,3 @@
-// Elimina esto:
-// rollButton.addEventListener("click", rollDice);
-
-// Nueva forma: inputs = dados
 window.addEventListener("load", () => {
   const loader = document.getElementById("loader");
   loader.style.display = "none";
@@ -145,14 +141,12 @@ btn_registro_dia.addEventListener("click", () => {
   btn_registro_dia.classList.add("select_menu");
 });
 
-// IDs de los campos requeridos
 const requiredFields = ["categoria"];
 const input1 = document.getElementById("input1");
 
-let checkpoints = [0, 0, 0, 0]; // posición ANTES de cada tirada: [dummy, t1, t2, t3]
+let checkpoints = [0, 0, 0, 0]; 
 let isMoving = false;
 
-// Función que revisa si todos tienen valor
 function checkFields() {
   const allFilled = requiredFields.every((id) => {
     const el = document.getElementById(id);
@@ -164,13 +158,11 @@ function checkFields() {
   input1.disabled = !allFilled;
 }
 
-// Asignar el evento "input" a todos los campos
 requiredFields.forEach((id) => {
   const el = document.getElementById(id);
   el.addEventListener("input", checkFields);
 });
 
-// Deshabilitar por defecto
 input1.disabled = true;
 
 var cellMap = {};
@@ -535,7 +527,6 @@ fondoTablero.alt = "fondo-tablero";
 fondoTablero.className = "fondo-tablero";
 board.appendChild(fondoTablero);
 
-//las escaleras y las serpientes
 const snakes = {};
 const ladders = {
   11: 14,
@@ -546,7 +537,7 @@ function createBoard() {
   const rows = 5;
   const columns = 4;
   // board.innerHTML = "";
-  cellMap = {}; // reinicia mapeo si se vuelve a crear
+  cellMap = {};
 
   let currentNumber = 1;
   const allRows = [];
@@ -1093,7 +1084,7 @@ function rollDice() {
 }
 
 function movePlayer(diceValue, callbackFinal = () => {}) {
-  isMoving = true; // === NUEVO ===
+  isMoving = true;
   let steps = 0;
   const contentTren = document.getElementById("content-tren");
 
@@ -1118,7 +1109,7 @@ function movePlayer(diceValue, callbackFinal = () => {}) {
 
       const finish = () => {
         updateBoard(false);
-        isMoving = false; // === NUEVO ===
+        isMoving = false; 
         callbackFinal();
       };
 
@@ -1150,7 +1141,7 @@ function movePlayer(diceValue, callbackFinal = () => {}) {
             message.innerText += `¡Bien! Carril de atajo, ahora estás en la estación ${playerPosition}`;
             finish();
           } else {
-            isMoving = false; // seguridad
+            isMoving = false; 
           }
         });
       } else {
@@ -1171,7 +1162,6 @@ function deshacerTirada() {
     return;
   }
 
-  // Si no has hecho ninguna tirada, no hay nada que deshacer
   if (tiradaActual <= 1 && checkpoints[1] === 0) {
     Swal.fire({
       icon: "info",
@@ -1181,11 +1171,9 @@ function deshacerTirada() {
     return;
   }
 
-  // La "última tirada realizada" es tiradaActual - 1
   const ultima = Math.max(1, tiradaActual - 1);
   let volverA = checkpoints[ultima];
 
-  // Volver a la posición guardada (si 0, regresar a la casilla inicial)
   if (volverA === 0) {
     playerPosition = 0;
     placePlayerAtStart();
@@ -1201,12 +1189,10 @@ function deshacerTirada() {
   const valGanador = document.getElementById("resultado-ganador");
   const ValBono = document.getElementById("valBono");
 
-  // Limpia UI de premio y bono si estabas en la 3ra tirada
   if (ValBono) ValBono.innerHTML = "";
   valGanador.innerHTML = "";
 
   if (ultima === 3) {
-    // Deshacer la 3ra tirada: reintentar input3
     posicionTirada3 = 0;
     const pos3 = document.getElementById("pos3");
     if (pos3) pos3.innerText = "Tirada 3: -";
@@ -1214,7 +1200,6 @@ function deshacerTirada() {
     inp3.disabled = false;
     tiradaActual = 3;
   } else if (ultima === 2) {
-    // Deshacer la 2da: reintentar input2 y bloquear input3
     posicionTirada2 = 0;
     const pos2 = document.getElementById("pos2");
     if (pos2) pos2.innerText = "Tirada 2: -";
@@ -1224,7 +1209,6 @@ function deshacerTirada() {
     inp3.disabled = true;
     tiradaActual = 2;
   } else {
-    // Deshacer la 1ra: reintentar input1 y bloquear 2 y 3
     posicionTirada1 = 0;
     const pos1 = document.getElementById("pos1");
     if (pos1) pos1.innerText = "Tirada 1: -";
@@ -1271,8 +1255,7 @@ function reiniciarRonda() {
   inp1.value = "";
   inp2.value = "";
   inp3.value = "";
-  // respeta tu validación de campos requeridos
-  checkFields(); // esto habilita/inhabilita input1 según tus requiredFields
+  checkFields(); 
   inp2.disabled = true;
   inp3.disabled = true;
 
@@ -1281,7 +1264,6 @@ function reiniciarRonda() {
   if (valGanador) valGanador.innerHTML = "";
   if (ValBono) ValBono.innerHTML = "";
 
-  // Limpia checkpoints
   checkpoints = [0, 0, 0, 0];
 
   message.innerText = "Ronda reiniciada.";
@@ -1301,12 +1283,12 @@ function updateBoard() {
 
 function alertaExito(posicion, valCate, recompensa) {
   const valGanador = document.getElementById("resultado-ganador");
-  valGanador.innerHTML = `Has llegado a la estación ${posicion}, con un premio de ${recompensa} en Dinero Promocional, con categoria ${valCate}
+  valGanador.innerHTML = `Has llegado a la estación ${posicion}, con categoria ${valCate}
   `;
   Swal.fire({
     icon: "success",
     title: `Categoría ${valCate}.`,
-    html: `Has llegado a la estación ${posicion}, con un premio de <span class="valrecompensa">${recompensa} en Dinero Promocional</span>`,
+    html: `Has llegado a la estación ${posicion}, con categoria ${valCate}`,
     confirmButtonColor: "#a13b22",
     allowOutsideClick: false,
     customClass: {
@@ -1343,7 +1325,6 @@ function GetResgistroDia() {
 
   info_result_dia.innerHTML = `<small class="color-gray"><spam style="color: red">*</spam> Estos registros son temporales (se reinicia a las 00:00), por favor tener en cuenta.</small>`;
 
-  // Render de la tabla (nota: input ahora usa CLASE, no ID repetido)
   content_registro_dia.innerHTML = `
     <div class="table-wrapper">
       <table class="styled-table table-scrolld ajuste_table_result">
@@ -1453,7 +1434,6 @@ function GetResgistroDia() {
     const btn = e.target.closest(".table_btn_enviar_bono");
     if (!btn) return;
 
-    // Toma el input de la MISMA FILA
     const tr = btn.closest("tr");
     const bonoInput = tr?.querySelector(".table_input_bono_dado");
     const valBonoregistr = bonoInput?.value?.trim() || "";
@@ -1490,12 +1470,10 @@ function GetResgistroDia() {
       valor_10: user.Nombre,
     };
 
-    // Clave única por registro para evitar duplicados
     const key = [casino, categoria, nombre, fecha, hora].join("|");
     if (IN_FLIGHT.has(key)) return;
     IN_FLIGHT.add(key);
 
-    // Evita doble click en el mismo botón
     if (btn.dataset.sending === "1") return;
     btn.dataset.sending = "1";
 
@@ -1574,7 +1552,6 @@ function GetResgistroDia() {
 
       if (loader?.style) loader.style.display = "none";
 
-      // El TR pudo re-renderizarse; valida que el botón aún exista
       if (document.body.contains(btn)) {
         btn.disabled = false;
         btn.textContent = prevText;
