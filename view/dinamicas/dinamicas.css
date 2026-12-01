@@ -68,8 +68,9 @@
 }
 
 .content_img_card_integrador img {
-    width: 100%;
-    height: auto;
+    width: 140px !important;
+    height: 140px !important;
+    object-fit: contain;
 }
 
 .notifiacion_resultado_partido {

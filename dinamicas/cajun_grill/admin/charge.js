@@ -38,7 +38,6 @@
                 top: 10px;
                 right: 10px;
             }
-           
         </style>
 
         <div id="loader" class="loader-overlay">
@@ -52,15 +51,21 @@
 function viewLoader() {
   let user = inforUser();
 
+  const nivelesPermitidos = [1, 2, 6, 5];
+  const nivelUsuario = Number(user?.Nivel);
+
+  if (!nivelesPermitidos.includes(nivelUsuario)) {
+    window.location.href = "/#login";
+  }
+
   let container = document.querySelector(".admin-brand");
-  if(container){
+  if (container) {
     let nameUser = document.createElement("p");
     nameUser.id = "nom_user";
     nameUser.textContent = `Hola, ${user.Nombre}`;
     container.appendChild(nameUser);
   }
   if (document.getElementById("nom_user")) {
-
   }
   setTimeout(() => {
     if (document.getElementById("loader")) {

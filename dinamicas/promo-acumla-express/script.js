@@ -158,18 +158,17 @@ btnGirarSecundario.addEventListener("click", iniciarGiro);
 dibujarRuleta();
 
 const formatoPesos_monto_efectivo = new Intl.NumberFormat("es-CO", {
-    style: "currency",
-    currency: "COP",
-    minimumFractionDigits: 0,
-  });
+  style: "currency",
+  currency: "COP",
+  minimumFractionDigits: 0,
+});
 
 let user = inforUser();
 
+document.querySelector("._est_sche_").classList.add("dont_screen");
+document.querySelector("._est_sche_").style.display = "none";
+
 const nivelesOcultos = [1, 2, 6];
-
-  document.querySelector("._est_sche_").classList.add("dont_screen");
-  document.querySelector("._est_sche_").style.display = "none";
-
 
 if (nivelesOcultos.includes(Number(user.Nivel))) {
   document.querySelector("._est_sche_").classList.remove("dont_screen");
@@ -379,62 +378,62 @@ function handleCrearPlayer() {
       // } else {
       // }
 
-        fetch(`${url}?hoja=dinamica`, {
-          method: "POST",
-          mode: "no-cors",
-          body: JSON.stringify(bodyCreate),
-        })
-          .then((res) => res.text())
-          .then(() => {
-            let bodyImprimir = {
-              ident_jugador: identify,
-              nom_jugador: nombre.value,
-              ced_jugador: cedula.value,
-              cas_jugador: casino.value,
-              tel_jugador: telefono.value,
-              hor_reg_jugador: hora_curren,
-              fec_reg_jugador: fecha_curren,
-              hor_sobr_jugador: HORAS_ASIGNADA,
-              // Tiempo_redimido: rangoTexto,
-            };
+      fetch(`${url}?hoja=dinamica`, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(bodyCreate),
+      })
+        .then((res) => res.text())
+        .then(() => {
+          let bodyImprimir = {
+            ident_jugador: identify,
+            nom_jugador: nombre.value,
+            ced_jugador: cedula.value,
+            cas_jugador: casino.value,
+            tel_jugador: telefono.value,
+            hor_reg_jugador: hora_curren,
+            fec_reg_jugador: fecha_curren,
+            hor_sobr_jugador: HORAS_ASIGNADA,
+            // Tiempo_redimido: rangoTexto,
+          };
 
-            localStorage.setItem("InfoImprimir", JSON.stringify(bodyImprimir));
+          localStorage.setItem("InfoImprimir", JSON.stringify(bodyImprimir));
 
-            window.datosjugadorRango = {
-              ident_jugador: identify,
-              nom_jugador: nombre.value,
-              ced_jugador: cedula.value,
-              cas_jugador: casino.value,
-              tel_jugador: telefono.value,
-              hor_reg_jugador: hora_curren,
-              fec_reg_jugador: fecha_curren,
-              hor_sobr_jugador: HORAS_ASIGNADA,
-              // Tiempo_redimido: rangoTexto,
-            };
-            nombre.value = "";
-            cedula.value = "";
-            casino.value = "";
-            telefono.value = "";
-            HORAS_ASIGNADA = 0;
-            loader.style.display = "none";
-            GetAllData();
-            Swal.fire({
-              icon: "success",
-              title: "Jugador Creado",
-              allowOutsideClick: false,
-            }).then((res) => {
-              if (res.isConfirmed) {
-                imprimirTickeHora();
-              }
-            });
-          })
-          .catch((erro) => {
-            loader.style.display = "none";
-            Swal.fire({
-              icon: "error",
-              title: "Error en el Envió",
-            });
+          window.datosjugadorRango = {
+            ident_jugador: identify,
+            nom_jugador: nombre.value,
+            ced_jugador: cedula.value,
+            cas_jugador: casino.value,
+            tel_jugador: telefono.value,
+            hor_reg_jugador: hora_curren,
+            fec_reg_jugador: fecha_curren,
+            hor_sobr_jugador: HORAS_ASIGNADA,
+            // Tiempo_redimido: rangoTexto,
+          };
+          nombre.value = "";
+          cedula.value = "";
+          casino.value = "";
+          telefono.value = "";
+          HORAS_ASIGNADA = 0;
+          loader.style.display = "none";
+          GetAllData();
+          Swal.fire({
+            icon: "success",
+            title: "Jugador Creado",
+            allowOutsideClick: false,
+          }).then((res) => {
+            if (res.isConfirmed) {
+              imprimirTickeHora();
+            }
           });
+        })
+        .catch((erro) => {
+          loader.style.display = "none";
+          Swal.fire({
+            icon: "error",
+            title: "Error en el Envió",
+          });
+        });
     });
 }
 
@@ -660,14 +659,22 @@ function GetAllData() {
                       <td>
                         ${
                           registro.Bono_val
-                            ? formatoPesos_monto_efectivo.format(registro.Bono_val) || formatoPesos_monto_efectivo.format(registro.bono_val) || ""
+                            ? formatoPesos_monto_efectivo.format(
+                                registro.Bono_val,
+                              ) ||
+                              formatoPesos_monto_efectivo.format(
+                                registro.bono_val,
+                              ) ||
+                              ""
                             : `<input class="table_input_bono_portal" type="text" id="input-bono-val-${i}" value="${registro.Bono_val || registro.bono_val || ""}" placeholder="Valor bono" />`
                         }
                       </td>
                       <td>
                         ${
                           registro.PremioObt
-                            ? formatoPesos_monto_efectivo.format(registro.PremioObt)
+                            ? formatoPesos_monto_efectivo.format(
+                                registro.PremioObt,
+                              )
                             : `<input class="table_input_bono_portal" type="text" id="input-premio-${i}" value="${registro.PremioObt || ""}" placeholder="Ingrese premio" />`
                         }
                       </td>
@@ -760,8 +767,6 @@ function reimprimirTicket(
     hour12: true,
   });
   const [fecha, hora] = fechaCompleta.split(", ");
-
-
 
   contenedor.innerHTML = `
         <div class="ticket-pos">
@@ -924,12 +929,11 @@ document.getElementById("_btn_imprimir_last_").addEventListener("click", () => {
     return;
   }
 
-    const fechaDia = new Date().toLocaleString("es-CO", {
+  const fechaDia = new Date().toLocaleString("es-CO", {
     timeZone: "America/Bogota",
     weekday: "long",
   });
   const [dia] = fechaDia.split(", ");
-
 
   window.datosjugadorRango = JSON.parse(datosStr);
 
