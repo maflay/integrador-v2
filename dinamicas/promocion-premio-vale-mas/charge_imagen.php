@@ -55,27 +55,54 @@ function corregirOrientacionExif($img, string $tmpPath, string $mime) {
   return $img;
 }
 
-$nombreBuild  = limpiarSlug($_POST["nombre"] ?? "", "sin_nombre", 25);
-$horaBuild    = limpiarSlug($_POST["hora"] ?? "", "000000", 12);  
-$fechaBuild   = limpiarSlug($_POST["fecha"] ?? "", "00000000", 15);
-$usuarioBuild = limpiarSlug($_POST["usuario"] ?? "", "usuario", 25);
+// Acepta JSON (desde Google Apps Script) o FormData ($_POST / $_FILES)
+$rawInput = file_get_contents("php://input");
+$jsonData = json_decode($rawInput, true);
+$input = is_array($jsonData) ? $jsonData : $_POST;
+
+$nombreBuild  = limpiarSlug($input["nombre"] ?? "", "sin_nombre", 25);
+$horaBuild    = limpiarSlug($input["hora"] ?? "", "000000", 12);
+$fechaBuild   = limpiarSlug($input["fecha"] ?? "", "00000000", 15);
+$usuarioBuild = limpiarSlug($input["usuario"] ?? "", "usuario", 25);
 
 $uid = bin2hex(random_bytes(3));
+$tmpPath = null;
+$tempCreated = false;
 
-if (!isset($_FILES["build"])) {
+if (!empty($input["base64"])) {
+  $base64Clean = $input["base64"];
+  if (strpos($base64Clean, ",") !== false) {
+    $base64Clean = explode(",", $base64Clean, 2)[1];
+  }
+
+  $binary = base64_decode($base64Clean, true);
+  if ($binary === false || strlen($binary) === 0) {
+    echo json_encode(["status" => "error", "mensaje" => "Base64 inválido"]);
+    exit;
+  }
+
+  $tmpPath = tempnam(sys_get_temp_dir(), "pvm_");
+  if ($tmpPath === false || file_put_contents($tmpPath, $binary) === false) {
+    echo json_encode(["status" => "error", "mensaje" => "No se pudo crear archivo temporal"]);
+    exit;
+  }
+  $tempCreated = true;
+} elseif (isset($_FILES["build"])) {
+  $file = $_FILES["build"];
+  if ($file["error"] !== UPLOAD_ERR_OK) {
+    echo json_encode(["status" => "error", "mensaje" => "Error subiendo archivo"]);
+    exit;
+  }
+  $tmpPath = $file["tmp_name"];
+} else {
   echo json_encode(["status" => "error", "mensaje" => "No llegó archivo"]);
   exit;
 }
 
-$file = $_FILES["build"];
-if ($file["error"] !== UPLOAD_ERR_OK) {
-  echo json_encode(["status" => "error", "mensaje" => "Error subiendo archivo"]);
-  exit;
-}
-
-$mime = mime_content_type($file["tmp_name"]);
+$mime = mime_content_type($tmpPath);
 $allowed = ["image/jpeg", "image/png", "image/webp"];
 if (!in_array($mime, $allowed, true)) {
+  if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
   echo json_encode(["status" => "error", "mensaje" => "Formato no permitido"]);
   exit;
 }
@@ -88,27 +115,33 @@ $subPath = "/uploads/img_promos/promo_vale_mas/";
 $dirFs = $publicHtml . $subPath;
 
 if (!is_dir($dirFs) && !mkdir($dirFs, 0755, true)) {
+  if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
   echo json_encode(["status" => "error", "mensaje" => "No se pudo crear la carpeta destino"]);
   exit;
 }
 
 switch ($mime) {
   case "image/jpeg":
-    $img = imagecreatefromjpeg($file["tmp_name"]);
-    $img = corregirOrientacionExif($img, $file["tmp_name"], $mime);
+    $img = imagecreatefromjpeg($tmpPath);
+    $img = corregirOrientacionExif($img, $tmpPath, $mime);
     break;
   case "image/png":
-    $img = imagecreatefrompng($file["tmp_name"]);
+    $img = imagecreatefrompng($tmpPath);
     if ($img) {
       imagepalettetotruecolor($img);
     }
     break;
   case "image/webp":
-    $img = imagecreatefromwebp($file["tmp_name"]);
+    $img = imagecreatefromwebp($tmpPath);
     break;
   default:
+    if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
     echo json_encode(["status" => "error", "mensaje" => "Formato no soportado"]);
     exit;
+}
+
+if ($tempCreated && file_exists($tmpPath)) {
+  @unlink($tmpPath);
 }
 
 if (!$img) {
