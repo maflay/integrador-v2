@@ -15,7 +15,7 @@ let promocion = "Tu premio vale Más";
 let btn_send_pvm = document.getElementById("btn_send_pvm");
 let _foto_factu_ = document.getElementById("_foto_factu_");
 let url =
-  "https://script.google.com/macros/s/AKfycbxdTV_6F40dJahz4QsCD_gJ5leIndUoXrPBYutlqweij4z47Gw1MGmPYxNO-AT8TVC0lw/exec";
+  "https://script.google.com/macros/s/AKfycbxOip4ceE4fbYSSNfcfkgkO1MJsK3LLoB5uFAzf7b-sI2DdcXJGHSVU_ihRW_AvBPJWIw/exec";
 
 const formatoPesos_monto_efectivo = new Intl.NumberFormat("es-CO", {
   style: "currency",
