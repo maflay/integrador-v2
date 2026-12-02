@@ -110,7 +110,8 @@ if (!in_array($mime, $allowed, true)) {
 $MAX_SIZE = 1500;
 $QUALITY_WEBP = 80;
 
-$publicHtml = dirname(__DIR__, 2);
+$docRoot = rtrim($_SERVER["DOCUMENT_ROOT"] ?? "", "/");
+$publicHtml = $docRoot !== "" ? $docRoot : dirname(__DIR__, 1);
 $subPath = "/uploads/img_promos/test_img/";
 $dirFs = $publicHtml . $subPath;
 

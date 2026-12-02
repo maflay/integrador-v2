@@ -1,26 +1,32 @@
 window.addEventListener("load", () => {
-  document.getElementById("loader").style.display = "none";
+  const loader = document.getElementById("loader");
+  if (loader) loader.style.display = "none";
 });
 
-let texto_prueba = document.getElementById("texto_prueba");
-let img_prueba = document.getElementById("img_prueba");
-let endpoint = "/endpoint/test_save_img.php";
-
-let btn_send_pvm = document.getElementById("btn_send_pvm");
-
+const texto_prueba = document.getElementById("texto_prueba");
+const img_prueba = document.getElementById("img_prueba");
+const btn_send_pvm = document.getElementById("btn_send_pvm");
+const endpoint = "/endpoint/test_save_img.php";
 
 btn_send_pvm.addEventListener("click", () => {
   handlesenvioTest();
 });
 
-function handlesenvioTest() {
-  if (texto_prueba.value == "" || img_prueba.value == "") {
+async function handlesenvioTest() {
+  const archivo = img_prueba.files && img_prueba.files[0];
+
+  if (!texto_prueba.value.trim() || !archivo) {
     Swal.fire({
       icon: "warning",
       title: "Campos en Blanco",
+      text: "Ingresa el texto y selecciona una imagen.",
     });
     return;
   }
+
+  const loader = document.getElementById("loader");
+  if (loader) loader.style.display = "flex";
+
   const fechaCompleta = new Date().toLocaleString("es-CO", {
     timeZone: "America/Bogota",
     year: "numeric",
@@ -31,18 +37,51 @@ function handlesenvioTest() {
     second: "2-digit",
     hour12: false,
   });
-  let user = inforUser();
-  
   const [fecha, hora] = fechaCompleta.split(", ");
+  const user = typeof inforUser === "function" ? inforUser() : {};
 
-  let data_test = {
-    tipo: "test",
-    Hora: hora,
-    Fecha: fecha,
-    Tecto_prueba: texto_prueba.value,
-    Usurio: user.Nombre,
-    Imagen_Mime: img_prueba.value,
+  const formData = new FormData();
+  formData.append("build", archivo);
+  formData.append("nombre", texto_prueba.value.trim());
+  formData.append("fecha", fecha || "");
+  formData.append("hora", hora || "");
+  formData.append("usuario", user.Nombre || "usuario");
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (data.status === "success" && data.url) {
+      console.log("Imagen guardada. URL:", data.url);
+
+      // Aquí tienes lista data.url para enviarla a tu hoja / base de datos si lo necesitas
+      Swal.fire({
+        icon: "success",
+        title: "Imagen guardada",
+        html: `<p>URL generada:</p><a href="${data.url}" target="_blank" rel="noopener">${data.url}</a>`,
+      });
+
+      texto_prueba.value = "";
+      img_prueba.value = "";
+    } else {
+      Swal.fire({
+        icon: "error",
+        title: "No se pudo guardar",
+        text: data.mensaje || "Error desconocido en el servidor.",
+      });
+    }
+  } catch (error) {
+    console.error("Error al subir la imagen:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Error de conexión",
+      text: "No se pudo comunicar con el servidor.",
+    });
+  } finally {
+    if (loader) loader.style.display = "none";
   }
-
-  console.log(data_test);
 }
