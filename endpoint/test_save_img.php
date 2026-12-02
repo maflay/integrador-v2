@@ -1,8 +1,21 @@
 <?php
-header("Content-Type: application/json");
+header("Content-Type: application/json; charset=utf-8");
 
-function limpiarSlug(string $valor, string $fallback = "na", int $maxLen = 30): string {
-  $valor = trim($valor);
+register_shutdown_function(function () {
+  $err = error_get_last();
+  if ($err && in_array($err["type"], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+    if (!headers_sent()) {
+      http_response_code(500);
+    }
+    echo json_encode([
+      "status" => "error",
+      "mensaje" => "Error fatal PHP: " . $err["message"] . " en línea " . $err["line"]
+    ]);
+  }
+});
+
+function limpiarSlug($valor, $fallback = "na", $maxLen = 30) {
+  $valor = trim((string)$valor);
   if ($valor === "") {
     return $fallback;
   }
@@ -25,7 +38,7 @@ function limpiarSlug(string $valor, string $fallback = "na", int $maxLen = 30): 
   return substr($valor, 0, $maxLen);
 }
 
-function corregirOrientacionExif($img, string $tmpPath, string $mime) {
+function corregirOrientacionExif($img, $tmpPath, $mime) {
   if (!$img || $mime !== "image/jpeg" || !function_exists("exif_read_data")) {
     return $img;
   }
@@ -55,7 +68,11 @@ function corregirOrientacionExif($img, string $tmpPath, string $mime) {
   return $img;
 }
 
-// Acepta JSON (desde Google Apps Script) o FormData ($_POST / $_FILES)
+if (!function_exists("imagewebp") || !function_exists("imagecreatetruecolor")) {
+  echo json_encode(["status" => "error", "mensaje" => "La extensión GD con soporte WebP no está habilitada en PHP"]);
+  exit;
+}
+
 $rawInput = file_get_contents("php://input");
 $jsonData = json_decode($rawInput, true);
 $input = is_array($jsonData) ? $jsonData : $_POST;
@@ -90,7 +107,7 @@ if (!empty($input["base64"])) {
 } elseif (isset($_FILES["build"])) {
   $file = $_FILES["build"];
   if ($file["error"] !== UPLOAD_ERR_OK) {
-    echo json_encode(["status" => "error", "mensaje" => "Error subiendo archivo"]);
+    echo json_encode(["status" => "error", "mensaje" => "Error subiendo archivo (código " . $file["error"] . ")"]);
     exit;
   }
   $tmpPath = $file["tmp_name"];
@@ -99,11 +116,11 @@ if (!empty($input["base64"])) {
   exit;
 }
 
-$mime = mime_content_type($tmpPath);
+$mime = function_exists("mime_content_type") ? mime_content_type($tmpPath) : "";
 $allowed = ["image/jpeg", "image/png", "image/webp"];
 if (!in_array($mime, $allowed, true)) {
   if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
-  echo json_encode(["status" => "error", "mensaje" => "Formato no permitido"]);
+  echo json_encode(["status" => "error", "mensaje" => "Formato no permitido: " . $mime]);
   exit;
 }
 
@@ -115,25 +132,25 @@ $publicHtml = $docRoot !== "" ? $docRoot : dirname(__DIR__, 1);
 $subPath = "/uploads/img_promos/test_img/";
 $dirFs = $publicHtml . $subPath;
 
-if (!is_dir($dirFs) && !mkdir($dirFs, 0755, true)) {
+if (!is_dir($dirFs) && !@mkdir($dirFs, 0755, true)) {
   if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
-  echo json_encode(["status" => "error", "mensaje" => "No se pudo crear la carpeta destino"]);
+  echo json_encode(["status" => "error", "mensaje" => "No se pudo crear la carpeta destino en: " . $dirFs]);
   exit;
 }
 
 switch ($mime) {
   case "image/jpeg":
-    $img = imagecreatefromjpeg($tmpPath);
+    $img = @imagecreatefromjpeg($tmpPath);
     $img = corregirOrientacionExif($img, $tmpPath, $mime);
     break;
   case "image/png":
-    $img = imagecreatefrompng($tmpPath);
-    if ($img) {
-      imagepalettetotruecolor($img);
+    $img = @imagecreatefrompng($tmpPath);
+    if ($img && function_exists("imagepalettetotruecolor")) {
+      @imagepalettetotruecolor($img);
     }
     break;
   case "image/webp":
-    $img = imagecreatefromwebp($tmpPath);
+    $img = @imagecreatefromwebp($tmpPath);
     break;
   default:
     if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
@@ -168,10 +185,10 @@ imagecopyresampled($newImg, $img, 0, 0, 0, 0, $newW, $newH, $w, $h);
 $name = "promo_{$nombreBuild}_{$fechaBuild}_{$horaBuild}_{$usuarioBuild}_{$uid}.webp";
 $pathFs = $dirFs . $name;
 
-if (!imagewebp($newImg, $pathFs, $QUALITY_WEBP) || !file_exists($pathFs)) {
+if (!@imagewebp($newImg, $pathFs, $QUALITY_WEBP) || !file_exists($pathFs)) {
   imagedestroy($img);
   imagedestroy($newImg);
-  echo json_encode(["status" => "error", "mensaje" => "No se guardó el archivo en disco"]);
+  echo json_encode(["status" => "error", "mensaje" => "No se guardó el archivo en disco en: " . $pathFs]);
   exit;
 }
 

@@ -1,5 +1,5 @@
 *.zip
-# **/uploads/
+**/uploads/
 
 .git
 .vscode
