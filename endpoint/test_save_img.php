@@ -159,9 +159,9 @@ $MAX_SIZE = 1500;
 $QUALITY_WEBP = 80;
 
 $docRoot = rtrim($_SERVER["DOCUMENT_ROOT"] ?? "", "/");
-$publicHtml = $docRoot !== "" ? $docRoot : dirname(__DIR__, 1);
+$projectRoot = dirname(__DIR__, 1);
 $subPath = "/uploads/img_promos/test_img/";
-$dirFs = $publicHtml . $subPath;
+$dirFs = $projectRoot . $subPath;
 
 if (!is_dir($dirFs) && !@mkdir($dirFs, 0755, true)) {
   if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
@@ -227,7 +227,7 @@ imagedestroy($img);
 imagedestroy($newImg);
 
 $scheme = (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") ? "https://" : "http://";
-$url = $scheme . $_SERVER["HTTP_HOST"] . $subPath . $name;
+$url = $scheme . $_SERVER["HTTP_HOST"] . "/integrador" . $subPath . $name;
 
 echo json_encode([
   "status" => "success",
