@@ -116,11 +116,42 @@ if (!empty($input["base64"])) {
   exit;
 }
 
-$mime = function_exists("mime_content_type") ? mime_content_type($tmpPath) : "";
+$mime = "";
+if (function_exists("finfo_open")) {
+  $finfo = @finfo_open(FILEINFO_MIME_TYPE);
+  if ($finfo) {
+    $detected = @finfo_file($finfo, $tmpPath);
+    finfo_close($finfo);
+    if (is_string($detected) && $detected !== "") {
+      $mime = $detected;
+    }
+  }
+}
+
+if ($mime === "" && function_exists("mime_content_type")) {
+  $detected = @mime_content_type($tmpPath);
+  if (is_string($detected) && $detected !== "") {
+    $mime = $detected;
+  }
+}
+
+if ($mime === "" && isset($_FILES["build"]["name"])) {
+  $ext = strtolower(pathinfo((string)$_FILES["build"]["name"], PATHINFO_EXTENSION));
+  $extMap = [
+    "jpg"  => "image/jpeg",
+    "jpeg" => "image/jpeg",
+    "png"  => "image/png",
+    "webp" => "image/webp",
+  ];
+  if (isset($extMap[$ext])) {
+    $mime = $extMap[$ext];
+  }
+}
+
 $allowed = ["image/jpeg", "image/png", "image/webp"];
 if (!in_array($mime, $allowed, true)) {
   if ($tempCreated && file_exists($tmpPath)) @unlink($tmpPath);
-  echo json_encode(["status" => "error", "mensaje" => "Formato no permitido: " . $mime]);
+  echo json_encode(["status" => "error", "mensaje" => "Formato no permitido: " . ($mime ?: "no detectado")]);
   exit;
 }
 
