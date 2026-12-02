@@ -46,6 +46,7 @@ async function handlesenvioTest() {
   formData.append("fecha", fecha || "");
   formData.append("hora", hora || "");
   formData.append("usuario", user.Nombre || "usuario");
+  formData.append("carpeta", "test_img");
 
   try {
     const response = await fetch(endpoint, {
