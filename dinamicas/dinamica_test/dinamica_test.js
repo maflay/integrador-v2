@@ -57,9 +57,9 @@ async function handlesenvioTest() {
     const data = await response.json();
 
     if (data.status === "success" && data.url) {
-      console.log("Imagen guardada. URL:", data.url);
 
-      // Aquí tienes lista data.url para enviarla a tu hoja / base de datos si lo necesitas
+      
+
       Swal.fire({
         icon: "success",
         title: "Imagen guardada",
