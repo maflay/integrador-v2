@@ -219,7 +219,7 @@ function dateIntegrador() {
     timeZone: "America/Bogota",
     year: "numeric",
     month: "2-digit",
-    day: "numeric"
+    day: "numeric",
   });
 
   console.log();
@@ -273,4 +273,3 @@ function getDate(fecha) {
   });
   return local;
 }
-

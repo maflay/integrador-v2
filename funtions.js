@@ -518,7 +518,11 @@ function resetearTemporizador() {
 }
 
 function accionInactividad() {
-  window.location.href = "#login";
+  if (!userRoute) {
+    window.location.href = "#login";
+  } else {
+    window.location.href = "#inicio";
+  }
 }
 
 window.onload = resetearTemporizador;

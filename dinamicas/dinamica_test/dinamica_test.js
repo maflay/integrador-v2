@@ -57,9 +57,6 @@ async function handlesenvioTest() {
     const data = await response.json();
 
     if (data.status === "success" && data.url) {
-
-      
-
       Swal.fire({
         icon: "success",
         title: "Imagen guardada",
