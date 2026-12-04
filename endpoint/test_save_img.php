@@ -162,6 +162,7 @@ $docRoot = rtrim($_SERVER["DOCUMENT_ROOT"] ?? "", "/");
 $carpetasPermitidas = [
   "test_img" => "/uploads/img_promos/test_img/",
   "gana_max" => "/uploads/img_promos/gana_max/",
+  "premio_vale" => "/uploads/img_promos/premio_vale/",
 ];
 
 $carpetaSolicitada = strtolower(trim((string)($input["carpeta"] ?? "test_img")));

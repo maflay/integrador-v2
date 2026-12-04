@@ -2,7 +2,6 @@ window.addEventListener("load", () => {
   document.getElementById("loader").style.display = "none";
 });
 
-
 let nombre = document.getElementById("nombre");
 let cedula = document.getElementById("cedula");
 let casino = document.getElementById("casino");
@@ -14,7 +13,9 @@ let num_maqui = document.getElementById("num_maqui");
 let loader = document.getElementById("loader");
 let promocion = "Tu premio vale Más";
 let btn_send_pvm = document.getElementById("btn_send_pvm");
-let _foto_factu_ = document.getElementById("_foto_factu_");
+let img_prueba = document.getElementById("img_prueba");
+const endpoint = "/endpoint/test_save_img.php";
+
 let url =
   "https://script.google.com/macros/s/AKfycbx8u085SJYtVJqt3sOIFmacbqi-GQaOVteo1iADPNT30qv2Gi2tPj4drOfZC0ATOK0nBA/exec";
 
@@ -44,35 +45,6 @@ premio.addEventListener("input", (e) => {
 
 let user = inforUser();
 
-async function uploadBuild(nombre,hora,fecha,usuario) {
-  const file = _foto_factu_.files[0];
-  if (!file) return "";
-
-  const fd = new FormData();
-
-  fd.append("build", file);
-  fd.append("nombre", nombre);
-  fd.append("hora", hora);
-  fd.append("fecha", fecha);
-  fd.append("usuario", usuario);
-
-  const res = await fetch(
-    `${location.origin}/dinamicas/promocion-premio-vale-mas/charge_imagen.php`,
-    {
-      method: "POST",
-      body: fd,
-    },
-  );
-
-  const data = await res.json();
-
-  if (data.status !== "success") {
-    throw new Error(data.mensaje || "Error subiendo imagen");
-  }
-
-  return data.url;
-}
-
 btn_send_pvm.addEventListener("click", () => {
   handleSendInfo();
 });
@@ -95,6 +67,8 @@ async function handleSendInfo() {
     return;
   }
 
+  const archivo = img_prueba.files && img_prueba.files[0];
+
   const fechaCompleta = new Date().toLocaleString("es-CO", {
     timeZone: "America/Bogota",
     year: "numeric",
@@ -108,51 +82,82 @@ async function handleSendInfo() {
 
   const [fecha, hora] = fechaCompleta.split(", ");
   loader.style.display = "flex";
-  // const imgFactu = await uploadBuild(nombre.value,hora,fecha,user.Nombre);
 
-  let data_body = {
-    tipo: "dinamica",
-    Hora: hora,
-    Fecha: fecha,
-    Nombre: nombre.value,
-    Cedula: cedula.value,
-    Casino: casino.value,
-    Categoria: categoria.value,
-    Num_bono: num_bono.value,
-    Val_bono: val_bono.value,
-    Premio: premio.value,
-    Num_maquina: num_maqui.value,
-    Usuario: user.Nombre,
-    // Imagen_Build: imgFactu
-  };
+  const formData = new FormData();
+  formData.append("build", archivo);
+  formData.append("nombre", nombre.value.trim());
+  formData.append("fecha", fecha || "");
+  formData.append("hora", hora || "");
+  formData.append("usuario", user.Nombre || "usuario");
+  formData.append("carpeta", "premio_vale");
 
-  fetch(url, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(data_body),
-  })
-    .then((res) => res.text())
-    .then(() => {
-      nombre.value = "";
-      cedula.value = "";
-      casino.value = "";
-      categoria.value = "";
-      num_bono.value = "";
-      val_bono.value = "";
-      premio.value = "";
-      num_maqui.value = "";
-      _foto_factu_.value = "";
-      loader.style.display = "none";
-      Swal.fire({
-        icon: "success",
-        title: "Envió Exitoso",
-      });
-    })
-    .catch((err) => {
-      loader.style.display = "none";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (data.status === "success" && data.url) {
+      let data_body = {
+        tipo: "dinamica",
+        Hora: hora,
+        Fecha: fecha,
+        Nombre: nombre.value,
+        Cedula: cedula.value,
+        Casino: casino.value,
+        Categoria: categoria.value,
+        Num_bono: num_bono.value,
+        Val_bono: val_bono.value,
+        Premio: premio.value,
+        Num_maquina: num_maqui.value,
+        Usuario: user.Nombre,
+        Imagen_Build: data.url,
+      };
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(data_body),
+      })
+        .then((res) => res.text())
+        .then(() => {
+          nombre.value = "";
+          cedula.value = "";
+          casino.value = "";
+          categoria.value = "";
+          num_bono.value = "";
+          val_bono.value = "";
+          premio.value = "";
+          num_maqui.value = "";
+          img_prueba.value = "";
+          loader.style.display = "none";
+          Swal.fire({
+            icon: "success",
+            title: "Envió Exitoso",
+          });
+        })
+        .catch((err) => {
+          loader.style.display = "none";
+          Swal.fire({
+            icon: "error",
+            title: "Error en el Envió",
+          });
+        });
+    } else {
       Swal.fire({
         icon: "error",
-        title: "Error en el Envió",
+        title: "No se pudo guardar",
+        text: data.mensaje || "Error desconocido en el servidor.",
       });
+    }
+  } catch (error) {
+    console.error("Error al subir la imagen:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Error de conexión",
+      text: "No se pudo comunicar con el servidor.",
     });
+  } finally {
+  }
 }
