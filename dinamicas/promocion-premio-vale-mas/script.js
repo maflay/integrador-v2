@@ -16,6 +16,13 @@ let btn_send_pvm = document.getElementById("btn_send_pvm");
 let img_prueba = document.getElementById("img_prueba");
 const endpoint = "/endpoint/test_save_img.php";
 
+if (
+  window.location.origin.includes("netlify") ||
+  window.location.origin.includes("pruebajfdm")
+) {
+  img_prueba.style.display = "none";
+}
+
 let url =
   "https://script.google.com/macros/s/AKfycbx8u085SJYtVJqt3sOIFmacbqi-GQaOVteo1iADPNT30qv2Gi2tPj4drOfZC0ATOK0nBA/exec";
 

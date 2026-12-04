@@ -1,4 +1,5 @@
-(() => {
+chargeLoader();
+function chargeLoader() {
   let loader_local = document.createElement("div");
   loader_local.innerHTML = `
         <style>
@@ -46,7 +47,7 @@
     `;
 
   document.body.appendChild(loader_local);
-})();
+}
 
 function viewLoader() {
   let user = inforUser();
@@ -72,4 +73,18 @@ function viewLoader() {
       document.getElementById("loader").style.display = "none";
     }
   }, 3000);
+}
+
+function SendLog() {
+  const fechaCompleta = new Date().toLocaleString("es-CO", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+  const [fecha, hora] = fechaCompleta.split(", ");
 }
