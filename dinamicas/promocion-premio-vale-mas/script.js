@@ -152,19 +152,102 @@ async function handleSendInfo() {
           });
         });
     } else {
-      Swal.fire({
-        icon: "error",
-        title: "No se pudo guardar",
-        text: data.mensaje || "Error desconocido en el servidor.",
-      });
+      let data_body = {
+        tipo: "dinamica",
+        Hora: hora,
+        Fecha: fecha,
+        Nombre: nombre.value,
+        Cedula: cedula.value,
+        Casino: casino.value,
+        Categoria: categoria.value,
+        Num_bono: num_bono.value,
+        Val_bono: parseInt(val_bono.value.replace(/\D/g, ""), 10),
+        Premio: parseInt(premio.value.replace(/\D/g, ""), 10),
+        Num_maquina: num_maqui.value,
+        Usuario: user.Nombre,
+      };
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(data_body),
+      })
+        .then((res) => res.text())
+        .then(() => {
+          nombre.value = "";
+          cedula.value = "";
+          casino.value = "";
+          categoria.value = "";
+          num_bono.value = "";
+          val_bono.value = "";
+          premio.value = "";
+          num_maqui.value = "";
+          img_prueba.value = "";
+          loader.style.display = "none";
+          Swal.fire({
+            icon: "success",
+            title: "Envió Exitoso",
+            html: "Envio Exitoso sin imagen"
+          });
+        })
+        .catch((err) => {
+          loader.style.display = "none";
+          Swal.fire({
+            icon: "error",
+            title: "Error en el Envió",
+          });
+        });
     }
   } catch (error) {
-    console.error("Error al subir la imagen:", error);
-    Swal.fire({
-      icon: "error",
-      title: "Error de conexión",
-      text: "No se pudo comunicar con el servidor.",
-    });
+    // console.error("Error al subir la imagen:", error);
+    // Swal.fire({
+    //   icon: "error",
+    //   title: "Error de conexión",
+    //   text: "No se pudo comunicar con el servidor.",
+    // });
+    let data_body = {
+      tipo: "dinamica",
+      Hora: hora,
+      Fecha: fecha,
+      Nombre: nombre.value,
+      Cedula: cedula.value,
+      Casino: casino.value,
+      Categoria: categoria.value,
+      Num_bono: num_bono.value,
+      Val_bono: parseInt(val_bono.value.replace(/\D/g, ""), 10),
+      Premio: parseInt(premio.value.replace(/\D/g, ""), 10),
+      Num_maquina: num_maqui.value,
+      Usuario: user.Nombre,
+    };
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(data_body),
+    })
+      .then((res) => res.text())
+      .then(() => {
+        nombre.value = "";
+        cedula.value = "";
+        casino.value = "";
+        categoria.value = "";
+        num_bono.value = "";
+        val_bono.value = "";
+        premio.value = "";
+        num_maqui.value = "";
+        img_prueba.value = "";
+        loader.style.display = "none";
+        Swal.fire({
+          icon: "success",
+          title: "Envió Exitoso",
+          html: "Envio Exitoso sin imagen"
+        });
+      })
+      .catch((err) => {
+        loader.style.display = "none";
+        Swal.fire({
+          icon: "error",
+          title: "Error en el Envió",
+        });
+      });
   } finally {
   }
 }
