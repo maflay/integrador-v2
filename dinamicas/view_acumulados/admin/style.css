@@ -6,7 +6,7 @@
     height: 100vh;
     max-height: 100vh;
     overflow: auto;
-    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.534)),url(/dinamicas/MYMAWI-Te-premia/resources/7ztpp67ztpp67ztp.png);
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.534)), url(/dinamicas/MYMAWI-Te-premia/resources/7ztpp67ztpp67ztp.png);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -38,10 +38,10 @@
 #content_name_maq {
     width: 200px;
     height: 200px;
-    background-color: black;
+    background-color: white;
     background-image: url(/resource/mantenimientos.jpg);
     background-position: center;
-    background-size: cover;
+    background-size: contain;
     background-repeat: no-repeat;
 }
 
@@ -135,4 +135,27 @@ button:hover,
         0 0 30px rgba(220, 156, 11, .9),
         0 0 60px rgba(255, 195, 40, .5),
         0 0 95px rgba(255, 190, 30, .18);
+}
+
+@media(max-width: 768px) {
+    ._form__view_ {
+        width: 90%;
+    }
+
+    ._seccion_div_form_ {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+    }
+
+    ._seccion_div_form_ select {
+        width: 100%;
+    }
+
+
+    ._seccion_div_form_ {
+        flex-direction: column;
+    }
 }

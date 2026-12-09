@@ -118,13 +118,15 @@ function renderSliderPantallaCompleta(container, registros, fechaAyer) {
       const fechaSlide = normalizarFecha(item.Fecha) || fechaAyer;
 
       return `
-        <section class="slide-fullscreen" data-index="${index}">
-          <div class="slide-content">
-            <span class="slide-counter">${index + 1} / ${registros.length} • ${fechaSlide}</span>
-            <h1 class="slide-title">${casino} ${maquina ? "• " + maquina : ""}</h1>
+        <section style="background-image: url(${item.url_fondo})" class="slide-fullscreen" data-index="${index}">
+        <img class="logo_slider" src="${item.url_logo}" alt="Aladdin">
+        <div class="slide-content">
+            <span style="display: none" class="slide-counter">${index + 1} / ${registros.length} • ${fechaSlide}</span>
             ${premio ? `<div class="slide-amount">${premio}</div>` : ""}
-            ${nombre ? `<p class="slide-description">${nombre}</p>` : ""}
-            ${usuario ? `<small class="slide-user">Registrado por: ${usuario}</small>` : ""}
+            <h1  class="slide-title">Gran Acumulado</h1>
+            <h1  class="slide-title"> ${maquina ? maquina : ""}</h1>
+            ${nombre ? `<p style="display: none" class="slide-description">${nombre}</p>` : ""}
+            ${usuario ? `<small style="display: none" class="slide-user">Registrado por: ${usuario}</small>` : ""}
           </div>
         </section>
       `;

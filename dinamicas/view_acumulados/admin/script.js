@@ -9,6 +9,7 @@ let nombre = document.getElementById("nombre");
 let casino = document.getElementById("casino");
 let nom_maquina = document.getElementById("nom_maquina");
 let premio = document.getElementById("premio");
+let content_name_maq = document.getElementById("content_name_maq");
 let loader = document.getElementById("loader");
 let url =
   "https://script.google.com/macros/s/AKfycbxbdI4q0w3vCdVnJHTGGkzi4LQztMikeTYcJlfcvJJl6o41z2pQixLC_lmH9xfRWCgL/exec";
@@ -19,6 +20,12 @@ const formatoPesos_monto_efectivo = new Intl.NumberFormat("es-CO", {
   currency: "COP",
   minimumFractionDigits: 0,
 });
+
+nom_maquina.addEventListener("change", () => {
+  content_name_maq.style.backgroundImage = `url(${nom_maquina.value})`;
+});
+
+console.log(Math.floor(Math.random() * 4) + 1);
 
 premio.addEventListener("input", (e) => {
   let soloDigitos = e.target.value.replace(/\D/g, "");
@@ -58,15 +65,19 @@ function handleSendAcumu() {
 
   const [fecha, hora] = fechaCompleta.split(", ");
 
+  let opcionNom_maqui = nom_maquina.options[nom_maquina.selectedIndex];
+
   let data_body = {
     tipo: "acumulados",
     Hora: hora,
     Fecha: fecha,
     Nombre: nombre.value,
     Casino: casino.value,
-    Maquina: nom_maquina.value,
+    Maquina: opcionNom_maqui.dataset.name,
     Premio: premio.value,
     Usuario: user.Nombre,
+    url_logo: nom_maquina.value,
+    url_fondo: `/dinamicas/view_acumulados/resources/juego_${Math.floor(Math.random() * 4) + 1}.png`,
   };
 
   loader.style.display = "flex";
@@ -84,6 +95,7 @@ function handleSendAcumu() {
       casino.value = "";
       nom_maquina.value = "";
       premio.value = "";
+      content_name_maq.style.backgroundImage = `url(/resource/mantenimientos.jpg)`;
       loader.style.display = "none";
       Swal.fire({
         icon: "success",

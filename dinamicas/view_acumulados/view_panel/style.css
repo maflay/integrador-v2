@@ -28,7 +28,15 @@ body {
   transition: transform 0.45s ease-in-out;
 }
 
+.logo_slider {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 50%;
+}
+
 .slide-fullscreen {
+  position: relative;
   min-width: 100vw;
   width: 100vw;
   height: 100vh;
@@ -38,6 +46,9 @@ body {
   padding: 2rem;
   box-sizing: border-box;
   text-align: center;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .slide-content {
@@ -53,6 +64,7 @@ body {
 }
 
 .slide-title {
+  width: 100%;
   font-size: clamp(2rem, 5vw, 4.5rem);
   font-weight: 700;
   margin-bottom: 1rem;
@@ -62,6 +74,13 @@ body {
   font-size: clamp(2.5rem, 7vw, 6rem);
   font-weight: 800;
   margin: 1rem 0;
+  background-image: url(/dinamicas/crono_premio/resources/Marco_dorado_de_terciopelo_carmesí_2.png);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  height: 250px;
+  padding-top: 44px;
+  color: white;
 }
 
 .slide-description {
