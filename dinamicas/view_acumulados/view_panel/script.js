@@ -25,7 +25,6 @@ function formatearFechaBogota(dateObj) {
 }
 
 function getFechaAnteriorBogota() {
-  // Obtiene la fecha actual en Bogotá y resta 1 día
   const hoyBogotaStr = formatearFechaBogota(new Date());
   const [y, m, d] = hoyBogotaStr.split("-").map(Number);
   const ayerBogota = new Date(Date.UTC(y, m - 1, d - 1, 12, 0, 0));

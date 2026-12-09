@@ -18,6 +18,31 @@
     justify-content: center;
     align-items: center;
     gap: 20px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+._seccion_div_form_ {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+}
+
+._seccion_div_form_ select {
+    width: 200px;
+}
+
+#content_name_maq {
+    width: 200px;
+    height: 200px;
+    background-color: black;
+    background-image: url(/resource/mantenimientos.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 button,

@@ -440,6 +440,10 @@ body {
     width: 100%;
 }
 
+.info_body_modal img {
+    width: 100%;
+}
+
 .info_body_modal h2 {
     margin-top: 20px;
 }
