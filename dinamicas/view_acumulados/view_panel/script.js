@@ -1,6 +1,6 @@
 window.addEventListener("load", () => {
-  const loader = document.getElementById("loader");
-  if (loader) loader.style.display = "none";
+  // const loader = document.getElementById("loader");
+  // if (loader) loader.style.display = "none";
 });
 
 const url =
@@ -94,11 +94,49 @@ function getDataAcumulado() {
     });
 }
 
+let premiototal;
+// poder sumar el premio total de todos los item.premio en un slide y en otro slide sumar
+// todos pero por item.maquina mostrar en el mismo slider pero slier para cada suma
+// el total y el sumado por filtro
+
+function parsearPremio(valor) {
+  if (typeof valor === "number") return valor;
+  if (!valor) return 0;
+  const limpio = String(valor).replace(/[^\d]/g, "");
+  return Number(limpio) || 0;
+}
+
+function formatearMoneda(numero) {
+  return new Intl.NumberFormat("es-CO", {
+    style: "currency",
+    currency: "COP",
+    maximumFractionDigits: 0,
+  }).format(numero);
+}
+
+function calcularResumenes(registros) {
+  const sumaTotal = registros.reduce(
+    (acc, item) => acc + parsearPremio(item.Premio),
+    0,
+  );
+
+  const sumasPorMaquina = registros.reduce((acc, item) => {
+    const maquina = (item.Maquina || "Sin máquina").trim();
+    const premio = parsearPremio(item.Premio);
+
+    acc[maquina] = (acc[maquina] || 0) + premio;
+    return acc;
+  }, {});
+
+  return { sumaTotal, sumasPorMaquina };
+}
+
+let cantSlide = 5;
 function renderSliderPantallaCompleta(container, registros, fechaAyer) {
   currentSlideIndex = 0;
-  totalSlides = registros.length;
 
   if (!registros.length) {
+    totalSlides = 0;
     container.innerHTML = `
       <div class="slide-fullscreen empty-state">
         <h2>Sin registros de la fecha anterior</h2>
@@ -108,43 +146,70 @@ function renderSliderPantallaCompleta(container, registros, fechaAyer) {
     return;
   }
 
-  const slidesHTML = registros
-    .map((item, index) => {
-      const casino = item.Casino || "";
-      const maquina = item.Maquina || "";
-      const nombre = item.Nombre || "";
-      const premio = item.Premio || "";
-      const usuario = item.Usuario || "";
-      const fechaSlide = normalizarFecha(item.Fecha) || fechaAyer;
+  const { sumaTotal, sumasPorMaquina } = calcularResumenes(registros);
+  const fondoDefault = registros[0]?.url_fondo || "";
+  const logoDefault = registros[0]?.url_logo || "";
 
-      return `
-        <section style="background-image: url(${item.url_fondo})" class="slide-fullscreen" data-index="${index}">
+  const slidesIndividualesHTML = registros.map((item, index) => {
+    const maquina = item.Maquina || "";
+    const premio = item.Premio || "";
+
+    return `
+      <section style="background-image: url(${item.url_fondo})" class="slide-fullscreen" data-index="${index}">
         <img class="logo_slider" src="${item.url_logo}" alt="Aladdin">
         <div class="slide-content">
-            <span style="display: none" class="slide-counter">${index + 1} / ${registros.length} • ${fechaSlide}</span>
-            ${premio ? `<div class="slide-amount">${premio}</div>` : ""}
-            <h1  class="slide-title">Gran Acumulado</h1>
-            <h1  class="slide-title"> ${maquina ? maquina : ""}</h1>
-            ${nombre ? `<p style="display: none" class="slide-description">${nombre}</p>` : ""}
-            ${usuario ? `<small style="display: none" class="slide-user">Registrado por: ${usuario}</small>` : ""}
-          </div>
-        </section>
-      `;
-    })
-    .join("");
+          <div class="slide-amount">${premio}</div>
+          <h1 class="slide-title">Gran Acumulado</h1>
+          <h1 class="slide-title">${maquina}</h1>
+        </div>
+      </section>
+    `;
+  });
+
+  const slideTotalHTML = `
+    <section style="background-image: url(/dinamicas/view_acumulados/resources/juego_${Math.floor(Math.random() * cantSlide) + 1}.png)" class="slide-fullscreen slide-total">
+      <img class="logo_slider" src="${logoDefault}" alt="Aladdin">
+      <div class="slide-content">
+        <div class="slide-amount">${formatearMoneda(sumaTotal)}</div>
+        <h1 class="slide-title">Total Acumulado</h1>
+        <h2 class="slide-title">${fechaAyer}</h2>
+      </div>
+    </section>
+  `;
+
+  const slidesPorMaquinaHTML = Object.entries(sumasPorMaquina).map(
+    ([nombreMaquina, totalMaquina]) => `
+      <section style="background-image: url(/dinamicas/view_acumulados/resources/juego_${Math.floor(Math.random() * cantSlide) + 1}.png)" class="slide-fullscreen slide-maquina">
+        <img class="logo_slider" src="${logoDefault}" alt="Aladdin">
+        <div class="slide-content">
+          <div class="slide-amount">${formatearMoneda(totalMaquina)}</div>
+          <h1 class="slide-title">Total Máquina</h1>
+          <h1 class="slide-title">${nombreMaquina}</h1>
+        </div>
+      </section>
+    `,
+  );
+
+  const todosLosSlides = [
+    ...slidesIndividualesHTML,
+    ...slidesPorMaquinaHTML,
+    slideTotalHTML,
+  ];
+
+  totalSlides = todosLosSlides.length;
 
   const controlesHTML =
-    registros.length > 1
+    totalSlides > 1
       ? `
-        <button style="display: none" type="button" class="slider-btn prev-btn" onclick="moverSlide(-1)" aria-label="Anterior">&#10094;</button>
-        <button style="display: none" type="button" class="slider-btn next-btn" onclick="moverSlide(1)" aria-label="Siguiente">&#10095;</button>
+        <button type="button" class="slider-btn prev-btn" onclick="moverSlide(-1)" aria-label="Anterior">&#10094;</button>
+        <button type="button" class="slider-btn next-btn" onclick="moverSlide(1)" aria-label="Siguiente">&#10095;</button>
       `
       : "";
 
   container.innerHTML = `
     <div class="fullscreen-slider-wrapper">
       <div id="fullscreenSliderTrack" class="fullscreen-slider-track">
-        ${slidesHTML}
+        ${todosLosSlides.join("")}
       </div>
       ${controlesHTML}
     </div>
@@ -171,9 +236,31 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") moverSlide(1);
 });
 
-setInterval(() => {
-  moverSlide(1);
-}, 10000);
+let slideInterval = null;
+const TIEMPO_SLIDE = 10000;
+
+function reiniciarAutoPlay() {
+  if (slideInterval) {
+    clearInterval(slideInterval);
+  }
+
+  if (totalSlides > 1) {
+    slideInterval = setInterval(() => {
+      moverSlide(1);
+    }, TIEMPO_SLIDE);
+  }
+}
+
+function moverSlide(direccion) {
+  if (totalSlides <= 1) return;
+
+  currentSlideIndex =
+    (currentSlideIndex + direccion + totalSlides) % totalSlides;
+  actualizarPosicionSlider();
+
+  reiniciarAutoPlay();
+}
+
 getDataAcumulado();
 
 let fechaUltimaCarga = formatearFechaBogota(new Date());
@@ -206,7 +293,7 @@ function msHastaMedianocheBogota() {
 }
 
 function ejecutarActualizacionDiaria() {
-//   console.log("Ejecutando actualización diaria de acumulados...");
+  //   console.log("Ejecutando actualización diaria de acumulados...");
   fechaUltimaCarga = formatearFechaBogota(new Date());
 
   getDataAcumulado();
@@ -215,9 +302,9 @@ function ejecutarActualizacionDiaria() {
 
 function iniciarActualizacionDiaria() {
   const tiempoEspera = msHastaMedianocheBogota();
-//   console.log(
-//     `Próxima actualización diaria programada en ${Math.round(tiempoEspera / 60000)} minutos.`,
-//   );
+  //   console.log(
+  //     `Próxima actualización diaria programada en ${Math.round(tiempoEspera / 60000)} minutos.`,
+  //   );
 
   setTimeout(() => {
     ejecutarActualizacionDiaria();

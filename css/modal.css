@@ -378,6 +378,7 @@
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 400;
 }
 
 .close_modal_premios {
@@ -428,6 +429,7 @@
     right: 10px;
     bottom: 10px;
     transition: all 0.4s ease;
+    z-index: 100;
 }
 
 .btn_tablas_premio:hover {

@@ -37,7 +37,7 @@ premio.addEventListener("input", (e) => {
 });
 
 let user = inforUser();
-
+let cantSlide = 5;
 function handleSendAcumu() {
   if (
     nombre.value == "" ||
@@ -77,7 +77,7 @@ function handleSendAcumu() {
     Premio: premio.value,
     Usuario: user.Nombre,
     url_logo: nom_maquina.value,
-    url_fondo: `/dinamicas/view_acumulados/resources/juego_${Math.floor(Math.random() * 4) + 1}.png`,
+    url_fondo: `/dinamicas/view_acumulados/resources/juego_${Math.floor(Math.random() * cantSlide) + 1}.png`,
   };
 
   loader.style.display = "flex";

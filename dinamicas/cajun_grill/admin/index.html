@@ -1015,6 +1015,49 @@
             </button>
         </div>
     </header>
+    <style>
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spinner {
+            border: 6px solid #ccc;
+            border-top: 6px solid #356adc;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #nom_user {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+    </style>
+
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
 
     <!-- BARRA DE HERRAMIENTAS Y ESTADÍSTICAS -->
     <div class="admin-toolbar">
@@ -2323,8 +2366,10 @@
                                 .then(data => {
                                     if (data && data.success) {
                                         if (successCb) successCb(data.result);
+                                        document.getElementById("loader").style.display = "none";
                                     } else if (failureCb) {
                                         failureCb(data ? data.error : 'Error en servidor');
+                                        document.getElementById("loader").style.display = "none";
                                     }
                                 })
                                 .catch(err => {
@@ -2385,7 +2430,7 @@
         }
 
         function openPublicMenu() {
-            persistLocalProductsSync();
+            // persistLocalProductsSync();
             const isAppsScriptHost = window.location.hostname.includes('googleusercontent.com') || window.location.hostname.includes('script.google.com');
             window.location.href = "/dinamicas/cajun_grill/menus/";
             // if (isAppsScriptHost) {
@@ -2435,13 +2480,13 @@
             } else {
                 // Modo local
                 try {
-                    const savedLocal = localStorage.getItem('CAJUN_LOCAL_PRODUCTS_SYNC');
-                    if (savedLocal) {
-                        const parsed = JSON.parse(savedLocal);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            allProducts = parsed;
-                        }
-                    }
+                    // const savedLocal = localStorage.getItem('CAJUN_LOCAL_PRODUCTS_SYNC');
+                    // if (savedLocal) {
+                    //     const parsed = JSON.parse(savedLocal);
+                    //     if (Array.isArray(parsed) && parsed.length > 0) {
+                    //         allProducts = parsed;
+                    //     }
+                    // }
                 } catch (e) { }
                 updateStats();
                 populateCategoryDropdown();
@@ -3257,9 +3302,10 @@
         // ACCIONES DE EDICIÓN EN TIEMPO REAL
 
         function toggleAvailability(id, newStatus) {
+            document.getElementById("loader").style.display = "flex";
             const p = allProducts.find(x => x.id === id);
             if (p) p.disponible = newStatus;
-            persistLocalProductsSync();
+            // persistLocalProductsSync();
             filterTable();
             updateStats();
             if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -3272,11 +3318,12 @@
         }
 
         function saveProductName(id, newName) {
+            document.getElementById("loader").style.display = "flex";
             const cleanName = (newName || '').trim();
             if (!cleanName) return;
             const p = allProducts.find(x => x.id === id);
             if (p) p.nombre = cleanName;
-            persistLocalProductsSync();
+            // persistLocalProductsSync();
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
@@ -3289,12 +3336,13 @@
         }
 
         function savePrice(id, p1, p2) {
+            document.getElementById("loader").style.display = "flex";
             const p = allProducts.find(x => x.id === id);
             if (p) {
                 if (p1 !== null && p1 !== undefined) p.precio1 = p1;
                 if (p2 !== null && p2 !== undefined) p.precio2 = p2;
             }
-            persistLocalProductsSync();
+            // persistLocalProductsSync();
 
             const finalP1 = p ? (p.precio1 || '') : (p1 || '');
             const finalP2 = p ? (p.precio2 || '') : (p2 || '');
@@ -3369,9 +3417,10 @@
         }
 
         function changeLayout(id, layout) {
+            document.getElementById("loader").style.display = "flex";
             const p = allProducts.find(x => x.id === id);
             if (p) p.disposicion = layout;
-            persistLocalProductsSync();
+            // persistLocalProductsSync();
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
@@ -3411,6 +3460,7 @@
         }
 
         function saveProductDescription() {
+            document.getElementById("loader").style.display = "flex";
             if (!currentDescProduct) return;
             const nameInput = document.getElementById('desc-modal-name-input');
             const newName = nameInput ? nameInput.value.trim() : currentDescProduct.nombre;
@@ -3421,7 +3471,7 @@
                 currentDescProduct.nombre = newName;
             }
             currentDescProduct.descripcion = newDesc;
-            persistLocalProductsSync();
+            // persistLocalProductsSync();
 
             filterTable();
             closeDescModal();
@@ -3462,6 +3512,8 @@
         }
 
         function saveSchedule() {
+            document.getElementById("loader").style.display = "flex";
+
             if (!currentScheduleProduct) return;
             const start = document.getElementById('sched-start').value;
             const end = document.getElementById('sched-end').value;
@@ -3482,6 +3534,7 @@
         }
 
         function saveScheduleForCategory() {
+            document.getElementById("loader").style.display = "flex";
             if (!currentScheduleProduct) return;
             const cat = currentScheduleProduct.categoria;
             const rest = currentScheduleProduct.restaurante;
@@ -3599,6 +3652,7 @@
         }
 
         function submitPhotoUpload() {
+            document.getElementById("loader").style.display = "flex";
             if (!currentPhotoProduct || !selectedFileBase64) return;
 
             const saveBtn = document.getElementById('btn-save-photo');
@@ -3839,6 +3893,7 @@
                                         populateCategoryDropdown();
                                         filterTable();
                                         updateStats();
+                                        SendLog("nuevo_producto", createdProd);
                                         showNotification('✅ Producto creado con foto: ' + createdProd.nombre);
                                     })
                                     .withFailureHandler(photoErr => {
@@ -3849,6 +3904,7 @@
                                         populateCategoryDropdown();
                                         filterTable();
                                         updateStats();
+                                        SendLog("nuevo_producto", createdProd);
                                         showNotification('✅ Producto creado (la foto falló al subir): ' + createdProd.nombre);
                                     })
                                     .uploadProductPhoto(createdProd.id, npSelectedFileBase64, npSelectedFileMime, npSelectedFileName);
@@ -3860,6 +3916,7 @@
                                 populateCategoryDropdown();
                                 filterTable();
                                 updateStats();
+                                SendLog("nuevo_producto", createdProd);
                                 showNotification('✅ Producto creado exitosamente: ' + createdProd.nombre);
                             }
                         } else {
@@ -4169,6 +4226,7 @@
         let currentDiscountProduct = null;
 
         function openDiscountModal(id) {
+            document.getElementById("loader").style.display = "flex";
             currentDiscountProduct = allProducts.find(x => x.id === id);
             if (!currentDiscountProduct) return;
 
@@ -4324,8 +4382,8 @@
                     .getReservationsData();
             } else {
                 try {
-                    const localSaved = localStorage.getItem('CAJUN_LOCAL_RESERVATIONS');
-                    adminReservationsList = localSaved ? JSON.parse(localSaved) : [];
+                    // const localSaved = localStorage.getItem('CAJUN_LOCAL_RESERVATIONS');
+                    // adminReservationsList = localSaved ? JSON.parse(localSaved) : [];
                 } catch (e) {
                     adminReservationsList = [];
                 }
@@ -4460,11 +4518,11 @@
 
         function loadLocalEventPopupsFallback() {
             try {
-                const raw = localStorage.getItem(POPUPS_LOCAL_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) return parsed;
-                }
+                // const raw = localStorage.getItem(POPUPS_LOCAL_STORAGE_KEY);
+                // if (raw) {
+                //     const parsed = JSON.parse(raw);
+                //     if (Array.isArray(parsed)) return parsed;
+                // }
             } catch (e) { }
             return [];
         }
@@ -4915,16 +4973,17 @@
 
             /* Limpiar el contador local de este popup en el navegador del admin para que pueda verlo al probar el menú */
             try {
-                const rawViews = localStorage.getItem(POPUPS_VIEWS_STORAGE_KEY);
-                if (rawViews) {
-                    const viewsMap = JSON.parse(rawViews);
-                    Object.keys(viewsMap).forEach(k => {
-                        if (k.startsWith(draft.id)) delete viewsMap[k];
-                    });
-                    localStorage.setItem(POPUPS_VIEWS_STORAGE_KEY, JSON.stringify(viewsMap));
-                }
+                // const rawViews = localStorage.getItem(POPUPS_VIEWS_STORAGE_KEY);
+                // if (rawViews) {
+                //     const viewsMap = JSON.parse(rawViews);
+                //     Object.keys(viewsMap).forEach(k => {
+                //         if (k.startsWith(draft.id)) delete viewsMap[k];
+                //     });
+                //     localStorage.setItem(POPUPS_VIEWS_STORAGE_KEY, JSON.stringify(viewsMap));
+                // }
             } catch (e) { }
 
+            SendLog("creacion_popup", draft);
             persistEventPopupsEverywhere(() => {
                 btn.disabled = false;
                 btn.innerHTML = '<span>💾 Guardar y Publicar Popup</span>';
