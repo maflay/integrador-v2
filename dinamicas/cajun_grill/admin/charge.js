@@ -89,6 +89,25 @@ function SendLog(funcion, objeto, accion) {
   const [fecha, hora] = fechaCompleta.split(", ");
   let user = inforUser();
 
-  let url_log = "https://script.google.com/macros/s/AKfycbwmCODctSgCbsvLQNDRyT2Zs3eib5r7jUe4ksw0T8GC2qkckwtnobGasZWB5hin9uE/exec";
+  let url_log =
+    "https://script.google.com/macros/s/AKfycbwmCODctSgCbsvLQNDRyT2Zs3eib5r7jUe4ksw0T8GC2qkckwtnobGasZWB5hin9uE/exec";
 
+  let data = {
+    tipo: "log",
+    Hora: hora,
+    Fecha: fecha,
+    Usuario: user.Nombre,
+    Funcion: funcion,
+    Objeto: objeto,
+    Accion: accion,
+  };
+  fetch(url_log, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify(data),
+  })
+    .then((res) => res.text())
+    .then(() => {
+      console.warn("log enviado con exito");
+    });
 }

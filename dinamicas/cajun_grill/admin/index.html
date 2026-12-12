@@ -3017,6 +3017,7 @@
         }
 
         function saveLogoConfiguration() {
+            document.getElementById("loader").style.display = "flex";
             const targetSeason = (currentSelectedSeason === 'Otra') ? (document.getElementById('logo-season-name').value.trim() || 'Temporada Personalizada') : currentSelectedSeason;
             const isStd = (normalizeSeason(targetSeason) === 'estandar');
 
@@ -3065,6 +3066,7 @@
                                 applyAppConfig(res.config);
                                 selectSeasonSlot(targetSeason);
                                 showNotification('🎨 ¡Logo de ' + targetSeason + ' subido y sobrescrito con éxito!');
+                                SendLog("saveLogoConfiguration", extraConfig);
                             } else {
                                 alert('Error al subir: ' + (res.error || 'Error desconocido'));
                             }
@@ -3310,7 +3312,10 @@
             updateStats();
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification(newStatus ? 'Plato marcado como DISPONIBLE' : 'Plato marcado como AGOTADO (B/N en el menú)'))
+                    .withSuccessHandler(() => {
+                        SendLog("toggleAvailability", `${id} - Nuevo estado: ${newStatus} - Producto encontrado: ${JSON.stringify(p)}`);
+                        showNotification(newStatus ? 'Plato marcado como DISPONIBLE' : 'Plato marcado como AGOTADO (B/N en el menú)')
+                    })
                     .toggleProductAvailability(id, newStatus);
             } else {
                 showNotification(newStatus ? 'Plato marcado como DISPONIBLE' : 'Plato marcado como AGOTADO (B/N en el menú)');
@@ -3327,7 +3332,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification('Nombre del producto actualizado en Google Sheets'))
+                    .withSuccessHandler(() => {
+                        SendLog("saveProductName", `${id} - Nuevo nombre: ${newName} - Producto encontrado: ${JSON.stringify(p)}`);
+                        showNotification('Nombre del producto actualizado en Google Sheets')
+                    })
                     .withFailureHandler(err => alert('Error al guardar nombre: ' + err))
                     .updateProductName(id, cleanName);
             } else {
@@ -3349,7 +3357,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification('Precio actualizado en Google Sheets'))
+                    .withSuccessHandler(() => {
+                        SendLog("savePrice", `${id} - Fecha Inicial: ${finalP1}/ Final Final: ${finalP2} - Producto encontrado: ${JSON.stringify(p)}`);
+                        showNotification('Precio actualizado en Google Sheets')
+                    })
                     .updateProductPrices(id, finalP1, finalP2);
             } else {
                 showNotification('Precio actualizado');
@@ -3424,7 +3435,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification(`Disposición cambiada a: ${layout.toUpperCase()}`))
+                    .withSuccessHandler(() => {
+                        SendLog("changeLayout", `${id} - Disposición cambiada a: ${layout.toUpperCase()} - Producto encontrado: ${JSON.stringify(p)}`);
+                        showNotification(`Disposición cambiada a: ${layout.toUpperCase()}`)
+                    })
                     .updateProductLayout(id, layout);
             } else {
                 showNotification(`Disposición cambiada a: ${layout.toUpperCase()}`);
@@ -3481,7 +3495,10 @@
                     google.script.run.updateProductName(currentDescProduct.id, newName);
                 }
                 google.script.run
-                    .withSuccessHandler(() => showNotification('Producto actualizado en Google Sheets'))
+                    .withSuccessHandler(() => {
+                        SendLog("saveProductDescription", `Nombre Cambiado: ${nameChanged} - Nombre Nuevo: ${newName} - Nueva Descripcion: ${newDesc}`);
+                        showNotification('Producto actualizado en Google Sheets')
+                    })
                     .withFailureHandler(err => alert('Error al guardar: ' + err))
                     .updateProductDescription(currentDescProduct.id, newDesc);
             } else {
@@ -3526,7 +3543,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification('Horario de bloqueo guardado en Google Sheets'))
+                    .withSuccessHandler(() => {
+                        SendLog("saveSchedule", `${currentScheduleProduct.id} - Hora inicial: ${currentScheduleProduct.hora_inicio} - Hora Final: ${currentScheduleProduct.hora_fin}`);
+                        showNotification('Horario de bloqueo guardado en Google Sheets')
+                    })
                     .updateProductSchedule(currentScheduleProduct.id, start, end);
             } else {
                 showNotification('Horario de bloqueo guardado');
@@ -3556,7 +3576,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(res => showNotification(`Horario aplicado a ${res && res.count ? res.count : matching.length} productos de "${cat}"`))
+                    .withSuccessHandler(res => {
+                        SendLog("saveScheduleForCategory", `Horario aplicado a ${res && res.count ? res.count : matching.length} productos de "${cat}"`);
+                        showNotification(`Horario aplicado a ${res && res.count ? res.count : matching.length} productos de "${cat}"`)
+                    })
                     .batchUpdateSchedule(rest, cat, start, end);
             } else {
                 showNotification(`Horario aplicado a ${matching.length} productos de "${cat}"`);
@@ -3668,6 +3691,7 @@
                             closePhotoModal();
                             filterTable();
                             updateStats();
+                            SendLog("submitPhotoUpload", currentPhotoProduct.foto_url);
                             showNotification('Foto subida exitosamente a Google Drive');
                         } else {
                             alert('Error al subir foto: ' + res.error);
@@ -3893,7 +3917,7 @@
                                         populateCategoryDropdown();
                                         filterTable();
                                         updateStats();
-                                        SendLog("nuevo_producto", createdProd);
+                                        SendLog("submitCreateProduct", createdProd);
                                         showNotification('✅ Producto creado con foto: ' + createdProd.nombre);
                                     })
                                     .withFailureHandler(photoErr => {
@@ -3904,7 +3928,7 @@
                                         populateCategoryDropdown();
                                         filterTable();
                                         updateStats();
-                                        SendLog("nuevo_producto", createdProd);
+                                        SendLog("submitCreateProduct", createdProd);
                                         showNotification('✅ Producto creado (la foto falló al subir): ' + createdProd.nombre);
                                     })
                                     .uploadProductPhoto(createdProd.id, npSelectedFileBase64, npSelectedFileMime, npSelectedFileName);
@@ -3916,7 +3940,7 @@
                                 populateCategoryDropdown();
                                 filterTable();
                                 updateStats();
-                                SendLog("nuevo_producto", createdProd);
+                                SendLog("submitCreateProduct", createdProd);
                                 showNotification('✅ Producto creado exitosamente: ' + createdProd.nombre);
                             }
                         } else {
@@ -4070,6 +4094,7 @@
         }
 
         function submitCreateCategory() {
+            document.getElementById("loader").style.display = "flex";
             const input = document.getElementById('new-cat-name-input');
             const newCat = (input.value || '').trim();
             if (!newCat) {
@@ -4078,6 +4103,7 @@
             }
 
             // Abre el modal de nuevo producto preseleccionando esta categoría
+            SendLog("submitCreateCategory", newCat);
             closeCategoriesModal();
             openNewProductModal();
             document.getElementById('np-restaurant').value = currentCategoryVenueTab;
@@ -4091,6 +4117,7 @@
         }
 
         function renameCategoryPrompt(oldCat) {
+            document.getElementById("loader").style.display = "flex";
             const newCat = prompt('Ingresa el nuevo nombre para la categoría "' + oldCat + '":', oldCat);
             if (!newCat || newCat.trim() === '' || newCat.trim() === oldCat) return;
 
@@ -4108,7 +4135,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(res => showNotification('Categoría renombrada a: ' + trimmedNew))
+                    .withSuccessHandler(res => {
+                        SendLog("renameCategoryPrompt", `${currentCategoryVenueTab} - ${oldCat} - ${trimmedNew}`);
+                        showNotification('Categoría renombrada a: ' + trimmedNew)
+                    })
                     .renameCategory(currentCategoryVenueTab, oldCat, trimmedNew);
             } else {
                 showNotification('Categoría renombrada en modo local: ' + trimmedNew);
@@ -4116,6 +4146,7 @@
         }
 
         function deleteCategoryPrompt(catName, count) {
+            document.getElementById("loader").style.display = "flex";
             const msg = 'La categoría "' + catName + '" tiene ' + count + ' productos asociados.\n\n' +
                 '¿Deseas ELIMINAR los productos o MOVERLOS a "Varios"?\n\n' +
                 '• Escribe "1" para MOVER los productos a la categoría "Varios".\n' +
@@ -4137,7 +4168,10 @@
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
-                        .withSuccessHandler(() => showNotification('Productos movidos a "Varios"'))
+                        .withSuccessHandler(() => {
+                            SendLog("deleteCategoryPrompt", `Reasignar a Varios: ${catName}`);
+                            showNotification('Productos movidos a "Varios"')
+                        })
                         .deleteCategory(currentCategoryVenueTab, catName, 'reassign', 'Varios');
                 } else {
                     showNotification('Productos movidos a "Varios" (Modo local)');
@@ -4153,7 +4187,10 @@
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
-                        .withSuccessHandler(() => showNotification('Categoría y productos eliminados'))
+                        .withSuccessHandler(() => {
+                            SendLog("deleteCategoryPrompt", `BORRAR los ${count} productos de ${catName}`);
+                            showNotification('Categoría y productos eliminados')
+                        })
                         .deleteCategory(currentCategoryVenueTab, catName, 'deleteProducts', '');
                 } else {
                     showNotification('Categoría y productos eliminados (Modo local)');
@@ -4162,6 +4199,7 @@
         }
 
         function batchScheduleCategoryPrompt(catName) {
+            document.getElementById("loader").style.display = "flex";
             const start = prompt('Horario para toda la categoría "' + catName + '"\nHora de inicio (HH:MM o deja vacío para sin horario):', '15:00');
             if (start === null) return;
             const end = prompt('Hora de fin (HH:MM o deja vacío):', '23:00');
@@ -4180,7 +4218,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(res => showNotification('Horario aplicado a ' + catName))
+                    .withSuccessHandler(res => {
+                        SendLog("batchScheduleCategoryPrompt", `Horario aplicado a ${catName}`);
+                        showNotification('Horario aplicado a ' + catName)
+                    })
                     .batchUpdateSchedule(currentCategoryVenueTab, catName, cleanStart, cleanEnd);
             } else {
                 showNotification('Horario aplicado a ' + catName + ' (Modo local)');
@@ -4188,6 +4229,7 @@
         }
 
         function batchDiscountCategoryPrompt(catName) {
+            document.getElementById("loader").style.display = "flex";
             const disc = prompt('Descuento para todos los productos de "' + catName + '"\nIngresa el porcentaje (ej: 10%, 20% o 0 para quitar):', '15%');
             if (disc === null) return;
             const cleanDisc = (disc || '').trim();
@@ -4201,7 +4243,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(res => showNotification('Descuento ' + cleanDisc + ' aplicado a ' + catName))
+                    .withSuccessHandler(res => {
+                        SendLog("batchDiscountCategoryPrompt", `Descuento ${cleanDisc} aplicado a ${catName}`);
+                        showNotification('Descuento ' + cleanDisc + ' aplicado a ' + catName)
+                    })
                     .batchUpdateDiscount(currentCategoryVenueTab, catName, cleanDisc);
             } else {
                 showNotification('Descuento aplicado a ' + catName + ' (Modo local)');
@@ -4226,7 +4271,6 @@
         let currentDiscountProduct = null;
 
         function openDiscountModal(id) {
-            document.getElementById("loader").style.display = "flex";
             currentDiscountProduct = allProducts.find(x => x.id === id);
             if (!currentDiscountProduct) return;
 
@@ -4271,6 +4315,7 @@
         }
 
         function saveDiscountForProduct() {
+            document.getElementById("loader").style.display = "flex";
             if (!currentDiscountProduct) return;
             const discVal = document.getElementById('discount-input').value.trim();
             const cleanDisc = (discVal === '0' || discVal === '0%') ? '' : discVal;
@@ -4281,7 +4326,10 @@
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification('Descuento actualizado en Google Sheets'))
+                    .withSuccessHandler(() => {
+                        SendLog("saveDiscountForProduct",  `${currentDiscountProduct.descuento == "" ? "Sin Descuento" : currentDiscountProduct.descuento} - ${JSON.stringify(currentDiscountProduct)}`);
+                        showNotification('Descuento actualizado en Google Sheets')
+                    })
                     .updateProductDiscount(currentDiscountProduct.id, cleanDisc);
             } else {
                 showNotification('Descuento actualizado (Modo local)');
@@ -4392,6 +4440,7 @@
         }
 
         function saveAdminReservationSettings() {
+            document.getElementById("loader").style.display = "flex";
             const maxVal = parseInt(document.getElementById('admin-res-max-personas').value, 10) || 40;
             const durVal = parseFloat(document.getElementById('admin-res-duracion-horas').value) || 2;
             const btn = document.getElementById('btn-save-res-settings');
@@ -4405,6 +4454,7 @@
                         btn.innerHTML = '<span>💾 Guardar Cupo y Duración</span>';
                         if (res && res.success) {
                             if (res.config) currentAppConfig = res.config;
+                            SendLog("saveAdminReservationSettings", `Configurado: Máx. ${maxVal} personas • Duración ${durVal} horas`);
                             showNotification(`✅ Configurado: Máx. ${maxVal} personas • Duración ${durVal} horas`);
                         }
                     })
@@ -4491,13 +4541,17 @@
         }
 
         function changeReservationStateAdmin(resId, newState) {
+            document.getElementById("loader").style.display = "flex";
             const item = adminReservationsList.find(x => x.id === resId);
             if (item) item.estado = newState;
             renderAdminReservationsTable();
 
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
-                    .withSuccessHandler(() => showNotification(`Reserva ${resId} actualizada a: ${newState}`))
+                    .withSuccessHandler(() => {
+                        SendLog("changeReservationStateAdmin", `Reserva ${resId} actualizada a: ${newState}`);
+                        showNotification(`Reserva ${resId} actualizada a: ${newState}`)
+                    })
                     .updateReservationStatus(resId, newState);
             } else {
                 showNotification(`Reserva ${resId} actualizada a: ${newState}`);
@@ -4935,6 +4989,7 @@
         }
 
         async function savePopupFromEditor() {
+            document.getElementById("loader").style.display = "flex";
             const draft = buildPopupObjectFromEditor();
             if (!draft.foto_url) {
                 alert('Por favor sube una foto o flyer para el evento o ingresa el enlace de la imagen.');
@@ -4983,7 +5038,7 @@
                 // }
             } catch (e) { }
 
-            SendLog("creacion_popup", draft);
+            SendLog("savePopupFromEditor", draft);
             persistEventPopupsEverywhere(() => {
                 btn.disabled = false;
                 btn.innerHTML = '<span>💾 Guardar y Publicar Popup</span>';

@@ -61,17 +61,17 @@ async function iniciarBusqueda() {
     return;
   }
 
-  let cantidadCurrent = 0;
+  let cantidadCurrent = 1;
 
-  if (
-    categoria.value == "GENIUS" ||
-    categoria.value == "TITANIO" ||
-    categoria.value == "RETENCION"
-  ) {
-    cantidadCurrent = 2;
-  } else {
-    cantidadCurrent = 1;
-  }
+  // if (
+  //   categoria.value == "GENIUS" ||
+  //   categoria.value == "TITANIO" ||
+  //   categoria.value == "RETENCION"
+  // ) {
+  //   cantidadCurrent = 2;
+  // } else {
+  //   cantidadCurrent = 1;
+  // }
 
   const cantidad = parseInt(numeroInput.value) * cantidadCurrent;
   if (isNaN(cantidad) || cantidad <= 0) {
