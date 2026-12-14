@@ -2,6 +2,16 @@ window.addEventListener("load", () => {
   document.getElementById("loader").style.display = "none";
 });
 
+let check_action_extrang = document.getElementById("check_action_extrang");
+
+check_action_extrang.addEventListener("change", () => {
+  if (check_action_extrang.checked == true) {
+    document.getElementById("envio_scaner_coord").style.display = "flex";
+  } else {
+    document.getElementById("envio_scaner_coord").style.display = "none";
+  }
+});
+
 const inputEscaneo = document.getElementById("codigo_scaneo_cedula");
 const elNombre = document.getElementById("nombre_esca");
 const elApellido = document.getElementById("Apellido_esca");
@@ -57,7 +67,53 @@ function parsearEscaneoCedula(raw) {
       nombre = (parteNombres || "").replace(/<+/g, " ").trim();
     }
 
-     setTimeout(() => {
+    setTimeout(() => {
+      document.getElementById("codigo_scaneo_cedula").style.display = "none";
+    }, 1500);
+
+    setTimeout(() => {
+      document.querySelector("._datos_escaneados_").style.display = "flex";
+      document.getElementById("btn_enviar").style.display = "flex";
+      document.getElementById("casino").style.display = "flex";
+    }, 2000);
+    return {
+      nombre,
+      apellido,
+      cedula,
+    };
+  }
+
+  const limpioMRZ2 = texto.replace(/\s+/g, "");
+  if (/^I[<C]COL/.test(limpioMRZ2)) {
+    let cedula = "";
+
+    if (limpioMRZ2.startsWith("I<COL")) {
+      const matchCE = limpioMRZ2.match(/^I<COL0*(\d{5,11})/);
+      cedula = matchCE ? matchCE[1] : "";
+    } else {
+      const sinEncabezado = limpioMRZ2.replace(
+        /^ICCOL[A-Z0-9<]+?(?=COL|\d{2}[MF])/,
+        "",
+      );
+      const matchCC =
+        sinEncabezado.match(/COL0*(\d{6,11})(?=<?\d|<)/) ||
+        limpioMRZ2.match(/(?<!I)COL0*(\d{6,11})(?=<?\d|<)/);
+      cedula = matchCC ? matchCC[1] : "";
+    }
+
+    const matchNombre = limpioMRZ2.match(
+      /([A-Z]+(?:<[A-Z]+)*<<[A-Z]+(?:<[A-Z]+)*)<*$/,
+    );
+    let apellido = "";
+    let nombre = "";
+
+    if (matchNombre) {
+      const [parteApellidos, parteNombres] = matchNombre[1].split("<<");
+      apellido = (parteApellidos || "").replace(/<+/g, " ").trim();
+      nombre = (parteNombres || "").replace(/<+/g, " ").trim();
+    }
+
+    setTimeout(() => {
       document.getElementById("codigo_scaneo_cedula").style.display = "none";
     }, 1500);
 
@@ -94,16 +150,6 @@ inputEscaneo.addEventListener("keydown", (e) => {
 
 inputEscaneo.addEventListener("change", procesarLectura);
 inputEscaneo.addEventListener("input", procesarLectura);
-
-
-
-
-
-
-
-
-
-
 
 function procesarGeneracionNumeros(numerosDisponibles, cantidad, contenedor) {
   for (let i = numerosDisponibles.length - 1; i > 0; i--) {
@@ -312,6 +358,7 @@ if (user.Nivel == 1 || user.Nivel == 2 || user.Nivel == 6) {
   document.getElementById("_content_conteo_").style.display = "flex";
 } else {
   document.getElementById("_content_conteo_").style.display = "none";
+  document.getElementById("envio_scaner_coord").style.display = "none";
 }
 
 function handleSendInfo() {
@@ -329,8 +376,6 @@ function handleSendInfo() {
   const elementosNumeros = document.querySelectorAll(".add_flex");
 
   let nombre = nombre_esca.textContent + " " + Apellido_esca.textContent;
-
-
 
   if (elementosNumeros.length === 0) {
     Swal.fire({
@@ -1125,4 +1170,123 @@ function imprimirlast() {
   } else {
     ejecutarImpresion();
   }
+}
+
+document.getElementById("btn_send_extrang").addEventListener("click", () => {
+  envioCoordi();
+});
+
+function envioCoordi() {
+  let nombre_extrang = document.getElementById("nombre_extrang");
+  let cedula_extrang = document.getElementById("cedula_extrang");
+  let casino_extrang = document.getElementById("casino_extrang");
+ let Promocion = "Sorteo Tesla";
+  if (
+    nombre_extrang.value == "" ||
+    cedula_extrang.value == "" ||
+    casino_extrang.value == ""
+  ) {
+    Swal.fire({
+      icon: "warning",
+      title: "Campos en Blanco",
+    });
+    return;
+  }
+
+  let url =
+    "https://script.google.com/macros/s/AKfycbwplk_G2VgnwPXupvc2vyA0WpcguP514S-5irHySvN17RbDhOdLbuX5T-rN8j-59EYPqw/exec";
+  const elementosNumeros = document.querySelectorAll(".add_flex");
+  if (elementosNumeros.length === 0) {
+    Swal.fire({
+      icon: "warning",
+      title: "Completa los números",
+    });
+    return;
+  }
+
+  const fechaCompleta = new Date().toLocaleString("es-CO", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+  const [fecha, hora] = fechaCompleta.split(", ");
+
+  let nombreImpr = nombre_extrang.value;
+  let cedulaImpr = cedula_extrang.value;
+  let casinoImpr = casino_extrang.value;
+  let fechaImpr = fecha + " - " + hora;
+  let numeroImpr = String(
+    Array.from(elementosNumeros).map((item) => item.textContent),
+  );
+
+  let data = {
+    tipo: "envio_1",
+    valor_1: hora,
+    valor_2: fecha,
+    valor_3: nombre_extrang.value,
+    valor_4: cedula_extrang.value,
+    valor_5: casino_extrang.value,
+    valor_6: categoria.value,
+    valor_7: String(
+      Array.from(elementosNumeros).map((item) => item.textContent),
+    ),
+    valor_8: "",
+    valor_9: Promocion,
+    valor_10: user.Nombre,
+  };
+
+  loader.style.display = "flex";
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify(data),
+  })
+    .then((res) => res.text())
+    .then(() => {
+      loader.style.display = "none";
+      nombre_extrang.value = "";
+      cedula_extrang.value = "";
+      casino_extrang.value = "";
+      categoria.value = "";
+      categoria.classList.remove("item_disable");
+      const contenedor = document.querySelector(".content_numeros_gene");
+      contenedor.innerHTML = "";
+      if (typeof window.notificarEnvioFirebase === "function") {
+        window.notificarEnvioFirebase();
+      }
+      getAllData();
+      Swal.fire({
+        title: "Envio Exitoso",
+        text: "Quieres imprimir los números enviados",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Si",
+        cancelButtonText: "No",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.datosTirillaLast = {
+            nombre: nombreImpr,
+            cedula: cedulaImpr,
+            casino: casinoImpr,
+            fecha: fechaImpr,
+            numeros: numeroImpr,
+          };
+          imprimirlast();
+        }
+      });
+    })
+    .catch((error) => {
+      loader.style.display = "none";
+      Swal.fire({
+        icon: "error",
+        title: "Error en el Envió",
+      });
+    });
 }

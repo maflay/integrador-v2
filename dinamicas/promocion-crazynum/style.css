@@ -77,6 +77,30 @@
     display: none;
 }
 
+.acction_extrang {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 5px;
+}
+
+.acction_extrang>input {
+    width: auto !important;
+    margin: 0;
+}
+
+.acction_extrang>p {
+    margin: 0;
+}
+
+#envio_scaner_coord {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
 ._datos_escaneados_ {
     display: none;
     justify-content: center;
