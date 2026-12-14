@@ -69,7 +69,10 @@
     opacity: 1;
 }
 
-.datos_column_modal {
+.input_scaneo_ced {
+    display: block;
+    justify-content: center;
+    align-items: center;
     width: 100%;
 }
 
