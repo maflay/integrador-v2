@@ -2,6 +2,7 @@ window.addEventListener("load", () => {
   document.getElementById("loader").style.display = "none";
 });
 
+
 document.getElementById("consulta_num").addEventListener("click", () => {
   document.getElementById("view_consulta_num").style.display = "flex";
   document.getElementById("view_consulta_doc").style.display = "none";
