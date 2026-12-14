@@ -354,11 +354,15 @@ document.getElementById("btn_enviar").addEventListener("click", () => {
 });
 
 let user = inforUser();
+
+console.log(user.Nivel);
 if (user.Nivel == 1 || user.Nivel == 2 || user.Nivel == 6) {
   document.getElementById("_content_conteo_").style.display = "flex";
+  document.querySelector(".acction_extrang").style.display = "flex";
 } else {
   document.getElementById("_content_conteo_").style.display = "none";
   document.getElementById("envio_scaner_coord").style.display = "none";
+  document.querySelector(".acction_extrang").style.display = "none";
 }
 
 function handleSendInfo() {
