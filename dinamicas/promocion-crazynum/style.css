@@ -69,6 +69,20 @@
     opacity: 1;
 }
 
+.datos_column_modal {
+    width: 100%;
+}
+
+#btn_enviar {
+    display: none;
+}
+
+._datos_escaneados_ {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
 
 ._container_ {
     position: relative;

@@ -99,10 +99,24 @@
                 <div class="info_body_modal">
                     <h2>Guardar Registro</h2>
                     <div class="datos_column_modal">
-                        <div class="_content_datos_colum_modal">
-                            <input onkeyup="this.value = this.value.toUpperCase();" class="form-control"
+                        <div class="_content_datos_colum_modal input_scaneo_ced">
+                            <!-- <input onkeyup="this.value = this.value.toUpperCase();" class="form-control"
                                 style=" cursor: pointer;" type="text" id="nombre" placeholder="Nombre" />
                             <input type="number" name="cedula" id="cedula" placeholder="Cédula" class="form-control">
+                             -->
+                            <input style="width: 100% !important;" type="text" id="codigo_scaneo_cedula"
+                                class="form-control" placeholder="Scanee la Cédula">
+                            <div class="_datos_escaneados_">
+                                <p>Nombre:
+                                <p id="nombre_esca"></p>
+                                </p>
+                                <p>Apellido:
+                                <p id="Apellido_esca"></p>
+                                </p>
+                                <p>Cedula:
+                                <p id="cedula_esca"></p>
+                                </p>
+                            </div>
                             <select class="form-control" style="cursor: pointer;" id="casino">
                                 <option value="">Casino...</option>
                                 <option value="A05">A05</option>
@@ -138,10 +152,9 @@
                                 <option value="A127">A127</option>
                                 <option value="A127-MESAS">A127-MESAS</option>
                             </select>
-
-                        </div>
-                        <div class="content_btn_modal">
-                            <button title="Enviar" id="btn_enviar" class="btn btn-primary">Enviar</button>
+                            <div class="content_btn_modal">
+                                <button title="Enviar" id="btn_enviar" class="btn btn-primary">Enviar</button>
+                            </div>
                         </div>
                     </div>
                 </div>
