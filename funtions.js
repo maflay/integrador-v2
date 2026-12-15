@@ -320,12 +320,13 @@ document.getElementById("btn_iniciar_sesion").addEventListener("click", () => {
   }
 
   const url =
-    "https://script.google.com/macros/s/AKfycbwd-FlakNOMgO6YjqaStaSNWpeXQPNEFMh9KREptVbVK51XELWzYHG3rfHXZp48HMGy_Q/exec";
+    "https://script.google.com/macros/s/AKfycbxDyua84DrV8ufn_rl23mlPxKPc8cAh-lF9ph8Mfz9H_DdkpXQNspRAd8Qc7ORstgz50A/exec";
 
   let cedula = cedulaEl.value;
+  let usuario = usuarioEl.value;
   loader.style.display = "flex";
 
-  fetch(`${url}?cedula=${encodeURIComponent(cedula)}`)
+  fetch(`${url}?hoja=usuarios&user=${usuario}&cedula=${encodeURIComponent(cedula)}`)
     .then((res) => res.json())
     .then((data) => {
       if (!Array.isArray(data) || data.length === 0) {

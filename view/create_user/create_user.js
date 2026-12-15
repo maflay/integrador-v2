@@ -99,8 +99,13 @@ btn_create_user.addEventListener("click", () => {
 
           const avatarUrl = await uploadAvatar();
 
+          const username =
+            nombre.value.toLowerCase().split(" ")[0] +
+            "." +
+            apellido.value.toLowerCase().split(" ")[0];
+
           const res = await fetch(
-            `${u.Url}?cedula=${encodeURIComponent(cedula.value)}`,
+            `${u.Url}?hoja=usuarios&user=${username}&cedula=${encodeURIComponent(cedula.value)}`,
           );
           const dif = await res.json();
 
@@ -124,11 +129,6 @@ btn_create_user.addEventListener("click", () => {
           });
 
           const [fecha, hora] = fechaCompleta.split(", ");
-
-          const username =
-            nombre.value.toLowerCase().split(" ")[0] +
-            "." +
-            apellido.value.toLowerCase().split(" ")[0];
 
           const formatearNombre = (texto) => {
             if (!texto) return "";
