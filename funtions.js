@@ -323,7 +323,7 @@ document.getElementById("btn_iniciar_sesion").addEventListener("click", () => {
     "https://script.google.com/macros/s/AKfycbxZRcAedTLt9UdXN9tUNnPGLAbXQk-QlZL1EJ9NbHJ16UYRWBfM_n4OA28Nkafew9t_mA/exec";
 
   let cedula = cedulaEl.value;
-  let usuario = usuarioEl.value;
+  let usuario = usuarioEl.value.toLowerCase();
   loader.style.display = "flex";
 
   fetch(`${url}?hoja=usuarios&user=${usuario}&cedula=${encodeURIComponent(cedula)}`)

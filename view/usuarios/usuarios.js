@@ -106,7 +106,7 @@ function getAllUser() {
         } else if (lvl === "6") {
           fila.dataset.lvlValido = "true";
           celdaLvl.textContent = "Coordinador";
-        }  else {
+        } else {
           fila.dataset.lvlValido = "false";
           fila.style.display = "none";
         }
