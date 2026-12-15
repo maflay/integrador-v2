@@ -10,7 +10,7 @@ function getAllUser() {
   contenedor_usuarios.innerHTML = `Cargando ...`;
   const inputBuscar = document.getElementById("buscar_usuario");
 
-  fetch(u.Url)
+  fetch(`${u.Url}?hoja=usuarios`)
     .then((res) => res.json())
     .then((data) => {
       contenedor_usuarios.innerHTML = `
@@ -236,7 +236,7 @@ function getAllUser() {
               getAllUser();
               Swal.fire({
                 icon: "success",
-                title: "Usuario Actulizado",
+                title: "Usuario Actualizado",
               });
             })
             .catch((error) => {

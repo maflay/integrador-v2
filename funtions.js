@@ -320,7 +320,7 @@ document.getElementById("btn_iniciar_sesion").addEventListener("click", () => {
   }
 
   const url =
-    "https://script.google.com/macros/s/AKfycbxDyua84DrV8ufn_rl23mlPxKPc8cAh-lF9ph8Mfz9H_DdkpXQNspRAd8Qc7ORstgz50A/exec";
+    "https://script.google.com/macros/s/AKfycbxZRcAedTLt9UdXN9tUNnPGLAbXQk-QlZL1EJ9NbHJ16UYRWBfM_n4OA28Nkafew9t_mA/exec";
 
   let cedula = cedulaEl.value;
   let usuario = usuarioEl.value;
