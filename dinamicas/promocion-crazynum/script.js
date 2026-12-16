@@ -207,6 +207,7 @@ async function iniciarBusqueda() {
       icon: "warning",
       title: "Selecciona una Categoría",
     });
+    categoria.classList.remove("item_disable");
     return;
   }
 
@@ -238,7 +239,29 @@ async function iniciarBusqueda() {
     let response = await fetch(url);
     let data = await response.json();
 
-    let numerosOcupados = [];
+    // let numerosOcupados = [];
+    // if (data && Array.isArray(data)) {
+    //   data.forEach((registro) => {
+    //     let resultadoTexto = String(registro.Resultado || "");
+    //     let numerosArray = resultadoTexto.split(/[.,]/);
+    //     numerosArray.forEach((num) => {
+    //       let limpio = num.trim();
+    //       if (limpio !== "") {
+    //         numerosOcupados.push(String(limpio).padStart(4, "0"));
+    //       }
+    //     });
+    //   });
+    // }
+
+    // let numerosDisponibles = [];
+    // for (let i = 0; i <= 9999; i++) {
+    //   let numStr = String(i).padStart(4, "0");
+    //   if (!numerosOcupados.includes(numStr)) {
+    //     numerosDisponibles.push(numStr);
+    //   }
+    // }
+
+    let numerosOcupados = new Set();
     if (data && Array.isArray(data)) {
       data.forEach((registro) => {
         let resultadoTexto = String(registro.Resultado || "");
@@ -246,25 +269,32 @@ async function iniciarBusqueda() {
         numerosArray.forEach((num) => {
           let limpio = num.trim();
           if (limpio !== "") {
-            numerosOcupados.push(String(limpio).padStart(4, "0"));
+            numerosOcupados.add(String(limpio).padStart(4, "0"));
           }
         });
       });
     }
 
     let numerosDisponibles = [];
-    for (let i = 0; i <= 9999; i++) {
+    for (let i = 1; i <= 9999; i++) {
       let numStr = String(i).padStart(4, "0");
-      if (!numerosOcupados.includes(numStr)) {
+      if (!numerosOcupados.has(numStr)) {
         numerosDisponibles.push(numStr);
       }
     }
 
-    if(numerosDisponibles.length <= 50){
+    console.log(
+      "Ocupados:",
+      numerosOcupados.size,
+      "Disponibles:",
+      numerosDisponibles.length,
+    );
+
+    if (numerosDisponibles.length <= 50) {
       await Swal.fire({
         icon: "info",
         title: "Límite de números",
-        html: `Quedan ${numerosDisponibles.length} para tener en cuenta.`
+        html: `Quedan ${numerosDisponibles.length} para tener en cuenta.`,
       });
     }
 
@@ -1192,7 +1222,7 @@ function envioCoordi() {
   let nombre_extrang = document.getElementById("nombre_extrang");
   let cedula_extrang = document.getElementById("cedula_extrang");
   let casino_extrang = document.getElementById("casino_extrang");
- let Promocion = "Sorteo Tesla";
+  let Promocion = "Sorteo Tesla";
   if (
     nombre_extrang.value == "" ||
     cedula_extrang.value == "" ||

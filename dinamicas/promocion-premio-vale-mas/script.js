@@ -64,12 +64,20 @@ async function handleSendInfo() {
     categoria.value == "" ||
     num_bono.value == "" ||
     val_bono.value == "" ||
-    premio.value == "" ||
-    num_maqui.value == ""
+    premio.value == ""
   ) {
     Swal.fire({
       icon: "warning",
       title: "Campós Incompleto",
+    });
+    return;
+  }
+
+  if (num_maqui.value == "") {
+    Swal.fire({
+      icon: "warning",
+      title: "Valor inválido ",
+      html: "El campo número de máquina esta vacio o tiene caracteres especiales, debe ser solo números",
     });
     return;
   }
@@ -186,7 +194,7 @@ async function handleSendInfo() {
           Swal.fire({
             icon: "success",
             title: "Envió Exitoso",
-            html: "Envio Exitoso sin imagen"
+            html: "Envio Exitoso sin imagen",
           });
         })
         .catch((err) => {
@@ -238,7 +246,7 @@ async function handleSendInfo() {
         Swal.fire({
           icon: "success",
           title: "Envió Exitoso",
-          html: "Envio Exitoso sin imagen"
+          html: "Envio Exitoso sin imagen",
         });
       })
       .catch((err) => {
