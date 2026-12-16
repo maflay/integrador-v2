@@ -260,6 +260,14 @@ async function iniciarBusqueda() {
       }
     }
 
+    if(numerosDisponibles.length <= 50){
+      await Swal.fire({
+        icon: "info",
+        title: "Límite de números",
+        html: `Quedan ${numerosDisponibles.length} para tener en cuenta.`
+      });
+    }
+
     if (numerosDisponibles.length < cantidad) {
       cargando.remove();
 

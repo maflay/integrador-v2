@@ -3217,15 +3217,26 @@
                     <div style="display: flex; gap: 8px; align-items: center;">
                         <div>
                             <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">${p.etiqueta_precios ? p.etiqueta_precios.split('/')[0] : 'P1'}</span>
-                            <input type="text" class="price-inline-input" value="${p.precio1 || ''}" onchange="savePrice('${p.id}', this.value, null)">
+                            <input type="text" class="price-inline-input val_price__" value="${p.precio1 || ''}" onchange="savePrice('${p.id}', this.value, null)">
                         </div>
                         ${hasP2 ? `
                         <div>
                             <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">${p.etiqueta_precios ? p.etiqueta_precios.split('/')[1] : 'P2'}</span>
-                            <input type="text" class="price-inline-input" value="${p.precio2 || ''}" onchange="savePrice('${p.id}', null, this.value)">
+                            <input type="text" class="price-inline-input val_price__" value="${p.precio2 || ''}" onchange="savePrice('${p.id}', null, this.value)">
                         </div>` : ''}
                     </div>
                 `;
+
+                document.querySelectorAll(".val_price__").forEach((item) => {
+                    item.addEventListener("input", (e) => {
+                        let soloDigitos = e.target.value.replace(/\D/g, "");
+                        if (!soloDigitos) {
+                            e.target.value = "";
+                            return
+                        }
+                        e.target.value = formatoPesos_monto_efectivo.format(Number(soloDigitos));
+                    })
+                })
 
                 // Descuento
                 const discPct = parseDiscountPercent(p.descuento);
@@ -4327,7 +4338,7 @@
             if (typeof google !== 'undefined' && google.script && google.script.run) {
                 google.script.run
                     .withSuccessHandler(() => {
-                        SendLog("saveDiscountForProduct",  `${currentDiscountProduct.descuento == "" ? "Sin Descuento" : currentDiscountProduct.descuento} - ${JSON.stringify(currentDiscountProduct)}`);
+                        SendLog("saveDiscountForProduct", `${currentDiscountProduct.descuento == "" ? "Sin Descuento" : currentDiscountProduct.descuento} - ${JSON.stringify(currentDiscountProduct)}`);
                         showNotification('Descuento actualizado en Google Sheets')
                     })
                     .updateProductDiscount(currentDiscountProduct.id, cleanDisc);

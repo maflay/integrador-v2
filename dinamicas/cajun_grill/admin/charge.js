@@ -49,6 +49,12 @@
 //   document.body.appendChild(loader_local);
 // }
 
+const formatoPesos_monto_efectivo = new Intl.NumberFormat("es-CO", {
+  style: "currency",
+  currency: "COP",
+  minimumFractionDigits: 0,
+});
+
 function viewLoader() {
   let user = inforUser();
 
