@@ -69,6 +69,7 @@ let inputBuscar = document.getElementById("numero_bus");
                 <th>Telefono</th>
                 <th>Asistio</th>
                 <th># Bono</th>
+                <th>Cédula</th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -113,6 +114,21 @@ let inputBuscar = document.getElementById("numero_bus");
                                 id="input-bono-${i}"
                                 value=""
                                 placeholder="# bono"
+                              />
+                            `
+                        }
+                      </td>
+                      <td>
+                        ${
+                          registro.Cedula
+                            ? registro.Cedula
+                            : `
+                              <input
+                                class="table_input_bono_portal"
+                                type="text"
+                                id="input-cedula-${i}"
+                                value=""
+                                placeholder="# Cédula"
                               />
                             `
                         }
@@ -178,9 +194,11 @@ let inputBuscar = document.getElementById("numero_bus");
 async function actualizarRegistro(telefonoEncoded, index, btnElement) {
   const telefono = decodeURIComponent(telefonoEncoded || "").trim();
   const inputBono = document.getElementById(`input-bono-${index}`);
+  const inputCedula = document.getElementById(`input-cedula-${index}`);
   const selectAsistio = document.getElementById(`select-asistio-${index}`);
 
   const bono = inputBono ? inputBono.value.trim() : "";
+  const cedula = inputCedula ? inputCedula.value.trim() : "";
   const asistio = selectAsistio ? selectAsistio.value : "";
 
   if (!telefono) {
@@ -188,7 +206,7 @@ async function actualizarRegistro(telefonoEncoded, index, btnElement) {
     return;
   }
 
-  if (!asistio && !bono) {
+  if (!asistio && !bono && !cedula) {
     alert(
       "Selecciona si asistió o ingresa un número de bono antes de guardar.",
     );
@@ -203,6 +221,7 @@ async function actualizarRegistro(telefonoEncoded, index, btnElement) {
 
   if (asistio) payload.Asistio = asistio;
   if (bono) payload.Bono = bono;
+  if (cedula) payload.Cedula = cedula;
 
   const textoOriginal = btnElement ? btnElement.textContent : "Guardar";
   if (btnElement) {

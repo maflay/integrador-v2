@@ -18,6 +18,9 @@
 }
 
 #__result_invitaciones__ {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
 }
 
@@ -27,7 +30,7 @@
 
 .table-scrolld,
 .table-result {
-    width: 100%;
+    width: 90%;
 }
 
 @media(max-width: 768px) {

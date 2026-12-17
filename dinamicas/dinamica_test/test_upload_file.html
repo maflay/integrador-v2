@@ -145,6 +145,8 @@
             let user = inforUser();
             const [fecha, hora] = fechaCompleta.split(", ");
 
+            let foto_entre_val = foto_entre.files?.[0]
+
             const base64 = await compressImage(foto_entre_val, {
                 maxWidth: 800,
                 maxHeight: 800,
@@ -155,14 +157,13 @@
                 Fecha: fecha,
                 tipo: "test",
                 Url_folder: "11x2_zEyCwV9QOkfTD0tDUxU6H50ghZvJ",
-                Foto_file: foto_entre.files?.[0],
+                Foto_file: base64,
                 Texto_prueba: valor_test.value,
                 Usuario: user.Nombre,
                 Api: url
             }
 
             console.log(data_body);
-            return;
 
             fetch(url, {
                 method: "POST",
