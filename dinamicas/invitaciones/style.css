@@ -21,7 +21,35 @@
     width: 100%;
 }
 
+.buscar_input {
+    width: 500px;
+}
+
 .table-scrolld,
 .table-result {
     width: 100%;
+}
+
+@media(max-width: 768px) {
+    .buscar_input {
+        width: 80%;
+    }
+
+    ._content_invi_>button {
+        position: relative;
+        top: 0px;
+        right: 0px;
+    }
+
+    #__result_invitaciones__ {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .table-scrolld,
+    .table-result {
+        width: 90%;
+    }
 }
