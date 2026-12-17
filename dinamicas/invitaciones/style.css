@@ -1,0 +1,27 @@
+.content_main_invi {
+    padding: 40px 0;
+}
+
+._content_invi_ {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    gap: 30px;
+}
+
+._content_invi_>button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+#__result_invitaciones__ {
+    width: 100%;
+}
+
+.table-scrolld,
+.table-result {
+    width: 100%;
+}
