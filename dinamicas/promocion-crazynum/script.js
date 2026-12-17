@@ -18,6 +18,8 @@ const elApellido = document.getElementById("Apellido_esca");
 const elCedula = document.getElementById("cedula_esca");
 document.getElementById("casino").style.display = "none";
 
+
+
 function parsearEscaneoCedula(raw) {
   const texto = raw.replace(/[\r\n\t]+/g, " ").trim();
   if (!texto) return null;
@@ -26,83 +28,29 @@ function parsearEscaneoCedula(raw) {
     const partes = texto.split(",").map((p) => p.trim());
     const nombres = [partes[1], partes[2]].filter(Boolean).join(" ");
     const apellidos = [partes[3], partes[4]].filter(Boolean).join(" ");
-    const cedula = (partes[5] || "").replace(/\D/g, "");
+    const cedula = (partes[5] || "").replace(/\D/g, "").replace(/^0+/, "");
 
-    setTimeout(() => {
-      document.getElementById("codigo_scaneo_cedula").style.display = "none";
-    }, 1500);
-
-    setTimeout(() => {
-      document.querySelector("._datos_escaneados_").style.display = "flex";
-      document.getElementById("btn_enviar").style.display = "flex";
-      document.getElementById("casino").style.display = "flex";
-    }, 2000);
-    return {
-      nombre: nombres,
-      apellido: apellidos,
-      cedula,
-    };
+    mostrarResultadosUI();
+    return { nombre: nombres, apellido: apellidos, cedula };
   }
 
   const limpioMRZ = texto.replace(/\s+/g, "");
-  if (limpioMRZ.startsWith("IC") && limpioMRZ.includes("COL")) {
-    const sinEncabezado = limpioMRZ.replace(
-      /^ICCOL[A-Z0-9<]+?(?=COL|\d{2}[MF])/,
-      "",
-    );
-
-    const matchDoc =
-      sinEncabezado.match(/COL0*(\d{6,11})(?=<?\d|<)/) ||
-      limpioMRZ.match(/(?<!I)COL0*(\d{6,11})(?=<?\d|<)/);
-
-    const cedula = matchDoc ? matchDoc[1] : "";
-
-    const matchNombre = limpioMRZ.match(/([A-Z]{2,}(?:<+[A-Z]+)+)<*$/);
-    let apellido = "";
-    let nombre = "";
-
-    if (matchNombre) {
-      const [parteApellidos, parteNombres] = matchNombre[1].split("<<");
-      apellido = (parteApellidos || "").replace(/<+/g, " ").trim();
-      nombre = (parteNombres || "").replace(/<+/g, " ").trim();
-    }
-
-    setTimeout(() => {
-      document.getElementById("codigo_scaneo_cedula").style.display = "none";
-    }, 1500);
-
-    setTimeout(() => {
-      document.querySelector("._datos_escaneados_").style.display = "flex";
-      document.getElementById("btn_enviar").style.display = "flex";
-      document.getElementById("casino").style.display = "flex";
-    }, 2000);
-    return {
-      nombre,
-      apellido,
-      cedula,
-    };
-  }
-
-  const limpioMRZ2 = texto.replace(/\s+/g, "");
-  if (/^I[<C]COL/.test(limpioMRZ2)) {
+  if (/^I[<C]COL/.test(limpioMRZ)) {
     let cedula = "";
 
-    if (limpioMRZ2.startsWith("I<COL")) {
-      const matchCE = limpioMRZ2.match(/^I<COL0*(\d{5,11})/);
+    if (limpioMRZ.startsWith("I<COL")) {
+      const matchCE = limpioMRZ.match(/^I<COL0*(\d{5,11})/);
       cedula = matchCE ? matchCE[1] : "";
     } else {
-      const sinEncabezado = limpioMRZ2.replace(
-        /^ICCOL[A-Z0-9<]+?(?=COL|\d{2}[MF])/,
-        "",
-      );
-      const matchCC =
-        sinEncabezado.match(/COL0*(\d{6,11})(?=<?\d|<)/) ||
-        limpioMRZ2.match(/(?<!I)COL0*(\d{6,11})(?=<?\d|<)/);
-      cedula = matchCC ? matchCC[1] : "";
+      const matchCC = limpioMRZ.match(/COL(\d{10,14})</);
+      if (matchCC) {
+        let bloqueNum = matchCC[1].replace(/^0+/, "");
+        cedula = bloqueNum.length > 10 ? bloqueNum.slice(0, 10) : bloqueNum;
+      }
     }
 
-    const matchNombre = limpioMRZ2.match(
-      /([A-Z]+(?:<[A-Z]+)*<<[A-Z]+(?:<[A-Z]+)*)<*$/,
+    const matchNombre = limpioMRZ.match(
+      /([A-Z]+(?:<[A-Z]+)*<<[A-Z]+(?:<[A-Z]+)*)<*$/
     );
     let apellido = "";
     let nombre = "";
@@ -113,43 +61,50 @@ function parsearEscaneoCedula(raw) {
       nombre = (parteNombres || "").replace(/<+/g, " ").trim();
     }
 
-    setTimeout(() => {
-      document.getElementById("codigo_scaneo_cedula").style.display = "none";
-    }, 1500);
-
-    setTimeout(() => {
-      document.querySelector("._datos_escaneados_").style.display = "flex";
-      document.getElementById("btn_enviar").style.display = "flex";
-      document.getElementById("casino").style.display = "flex";
-    }, 2000);
-    return {
-      nombre,
-      apellido,
-      cedula,
-    };
+    mostrarResultadosUI();
+    return { nombre, apellido, cedula };
   }
 
   return null;
 }
 
+function mostrarResultadosUI() {
+  setTimeout(() => {
+    document.getElementById("codigo_scaneo_cedula").style.display = "none";
+  }, 1500);
+
+  setTimeout(() => {
+    document.querySelector("._datos_escaneados_").style.display = "flex";
+    document.getElementById("btn_enviar").style.display = "flex";
+    document.getElementById("casino").style.display = "flex";
+  }, 2000);
+}
+
 function procesarLectura() {
   const datos = parsearEscaneoCedula(inputEscaneo.value);
-  if (!datos) return;
+  if (!datos || !datos.cedula) return;
 
   if (datos.nombre) elNombre.textContent = datos.nombre;
   if (datos.apellido) elApellido.textContent = datos.apellido;
   if (datos.cedula) elCedula.textContent = datos.cedula;
 }
 
+let timeoutEscaneo;
+inputEscaneo.addEventListener("input", () => {
+  clearTimeout(timeoutEscaneo);
+  timeoutEscaneo = setTimeout(procesarLectura, 250);
+});
+
 inputEscaneo.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
+    clearTimeout(timeoutEscaneo);
     procesarLectura();
   }
 });
 
-inputEscaneo.addEventListener("change", procesarLectura);
-inputEscaneo.addEventListener("input", procesarLectura);
+
+
 
 function procesarGeneracionNumeros(numerosDisponibles, cantidad, contenedor) {
   for (let i = numerosDisponibles.length - 1; i > 0; i--) {
@@ -471,8 +426,9 @@ function handleSendInfo() {
     .then((res) => res.text())
     .then(() => {
       loader.style.display = "none";
-      nombre_esca.value = "";
-      Apellido_esca.value = "";
+      nombre_esca.textContent = "";
+      Apellido_esca.textContent = "";
+      cedula.textContent = "";
       nombre = "";
       categoria.value = "";
       casino.value = "";
