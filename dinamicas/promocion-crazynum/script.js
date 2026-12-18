@@ -18,8 +18,6 @@ const elApellido = document.getElementById("Apellido_esca");
 const elCedula = document.getElementById("cedula_esca");
 document.getElementById("casino").style.display = "none";
 
-
-
 function parsearEscaneoCedula(raw) {
   const texto = raw.replace(/[\r\n\t]+/g, " ").trim();
   if (!texto) return null;
@@ -50,7 +48,7 @@ function parsearEscaneoCedula(raw) {
     }
 
     const matchNombre = limpioMRZ.match(
-      /([A-Z]+(?:<[A-Z]+)*<<[A-Z]+(?:<[A-Z]+)*)<*$/
+      /([A-Z]+(?:<[A-Z]+)*<<[A-Z]+(?:<[A-Z]+)*)<*$/,
     );
     let apellido = "";
     let nombre = "";
@@ -102,9 +100,6 @@ inputEscaneo.addEventListener("keydown", (e) => {
     procesarLectura();
   }
 });
-
-
-
 
 function procesarGeneracionNumeros(numerosDisponibles, cantidad, contenedor) {
   for (let i = numerosDisponibles.length - 1; i > 0; i--) {
@@ -247,7 +242,7 @@ async function iniciarBusqueda() {
 
     let numeroFaltan = numerosDisponibles.length - numeroInput.value;
 
-    if (numeroFaltan<= 50) {
+    if (numeroFaltan <= 50) {
       await Swal.fire({
         icon: "info",
         title: "Límite de números",
@@ -706,18 +701,59 @@ function getAllData() {
         `;
       load_data_search.style.display = "none";
 
+      // anterior
+
+      // if (inputBuscar) {
+      //   inputBuscar.style.display = "flex";
+      //   let nuevoInput = inputBuscar.cloneNode(true);
+      //   inputBuscar.parentNode.replaceChild(nuevoInput, inputBuscar);
+
+      //   nuevoInput.addEventListener("keyup", () => {
+      //     if (nuevoInput.value.length < 3) {
+      //       result_dia_acumula.style.display = "none";
+      //       return;
+      //     }
+
+      //     const texto = nuevoInput.value.toLowerCase().trim();
+      //     const filas = result_dia_acumula.querySelectorAll("tbody tr");
+
+      //     if (texto === "") {
+      //       result_dia_acumula.style.display = "none";
+      //       return;
+      //     } else {
+      //       result_dia_acumula.style.display = "flex";
+      //     }
+
+      //     const columnas = [4];
+
+      //     filas.forEach((fila) => {
+      //       const textoFila = columnas
+      //         .map(
+      //           (i) =>
+      //             fila.querySelector(`td:nth-child(${i})`)?.textContent || "",
+      //         )
+      //         .join(" ")
+      //         .toLowerCase();
+
+      //       fila.style.display = textoFila.includes(texto) ? "" : "none";
+      //     });
+      //   });
+      // }
+
+      // nuevo
+
       if (inputBuscar) {
         inputBuscar.style.display = "flex";
         let nuevoInput = inputBuscar.cloneNode(true);
         inputBuscar.parentNode.replaceChild(nuevoInput, inputBuscar);
 
         nuevoInput.addEventListener("keyup", () => {
-          if (nuevoInput.value.length < 4) {
+          if (nuevoInput.value.length < 3) {
             result_dia_acumula.style.display = "none";
             return;
           }
 
-          const texto = nuevoInput.value.toLowerCase().trim();
+          const texto = nuevoInput.value.toLowerCase().trim().slice(-3);
           const filas = result_dia_acumula.querySelectorAll("tbody tr");
 
           if (texto === "") {
@@ -727,7 +763,7 @@ function getAllData() {
             result_dia_acumula.style.display = "flex";
           }
 
-          const columnas = [1, 2, 3, 4, 5, 6];
+          const columnas = [4];
 
           filas.forEach((fila) => {
             const textoFila = columnas
@@ -736,9 +772,9 @@ function getAllData() {
                   fila.querySelector(`td:nth-child(${i})`)?.textContent || "",
               )
               .join(" ")
-              .toLowerCase();
-
-            fila.style.display = textoFila.includes(texto) ? "" : "none";
+              .toLowerCase()
+              .trim();
+            fila.style.display = textoFila.endsWith(texto) ? "" : "none";
           });
         });
       }
