@@ -49,12 +49,17 @@ function GetAllInvitaciones() {
   if (!container) return;
 
   container.innerHTML = "Cargando...";
-let inputBuscar = document.getElementById("numero_bus");
+  let inputBuscar = document.getElementById("numero_bus");
   fetch(GET_URL)
     .then((res) => res.json())
     .then((data) => {
-      const registros = [...data].reverse();
-
+      const registros = [...data].sort((a, b) =>
+        String(a.Nombre_invi ?? "").localeCompare(
+          String(b.Nombre_invi ?? ""),
+          "es",
+          { sensitivity: "base" },
+        ),
+      );
       container.innerHTML = `
         <div class="table-result table-scrolld">
           <table class="styled-table">

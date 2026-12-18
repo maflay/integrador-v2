@@ -118,9 +118,11 @@ body {
 
 .content_logo_promo {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 10px;
+    gap: 10px;
 }
 
 .content_logo_promo img {
