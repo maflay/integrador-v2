@@ -231,7 +231,7 @@ async function iniciarBusqueda() {
     }
 
     let numerosDisponibles = [];
-    for (let i = 1; i <= 9999; i++) {
+    for (let i = 0; i <= 9999; i++) {
       let numStr = String(i).padStart(4, "0");
       if (!numerosOcupados.has(numStr)) {
         numerosDisponibles.push(numStr);
@@ -245,11 +245,13 @@ async function iniciarBusqueda() {
       numerosDisponibles.length,
     );
 
-    if (numerosDisponibles.length <= 50) {
+    let numeroFaltan = numerosDisponibles.length - numeroInput.value;
+
+    if (numeroFaltan<= 50) {
       await Swal.fire({
         icon: "info",
         title: "Límite de números",
-        html: `Quedan ${numerosDisponibles.length} para tener en cuenta.`,
+        html: `Quedan ${numeroFaltan} para tener en cuenta.`,
       });
     }
 
@@ -948,6 +950,7 @@ function getAllConteo() {
 function calcularYMostrarTotalGeneral(data) {
   let result_dia_acumula = document.getElementById("result_conteo");
   let numerosRegistradosSet = new Set();
+  let totalRegistrosBrutos = 0;
 
   data.forEach((registro) => {
     let resultadoTexto = String(registro.Resultado || "");
@@ -956,20 +959,22 @@ function calcularYMostrarTotalGeneral(data) {
     numerosArray.forEach((numIndividual) => {
       let numeroLimpio = numIndividual.trim();
       if (numeroLimpio) {
+        totalRegistrosBrutos++;
         let numFormateado = String(numeroLimpio).padStart(4, "0");
         numerosRegistradosSet.add(numFormateado);
       }
     });
   });
 
-  const TOTAL_MAXIMO = 9999;
+  const TOTAL_MAXIMO = 10000;
   let totalOcupados = numerosRegistradosSet.size;
   let totalFaltantes = TOTAL_MAXIMO - totalOcupados;
 
   result_dia_acumula.innerHTML = `
       <div style="margin-bottom: 15px; text-align: center; font-weight: bold;">
-        Conteo de Números: <span style="color: #28a745;">${totalOcupados}</span> / ${TOTAL_MAXIMO} 
+        Conteo de Números (únicos): <span style="color: #28a745;">${totalOcupados}</span> / ${TOTAL_MAXIMO}
         | Faltantes: <span style="color: #dc3545;">${totalFaltantes}</span>
+        | Total emitidos: <span>${totalRegistrosBrutos}</span>
       </div>
     `;
 }

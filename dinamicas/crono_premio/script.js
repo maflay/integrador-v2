@@ -81,7 +81,7 @@ window.getAllConteoCrono = function () {
         });
       });
 
-      const TOTAL_MAXIMO = 9999;
+      const TOTAL_MAXIMO = 10000;
       let totalOcupados = numerosRegistradosSet.size;
       let totalFaltantes = TOTAL_MAXIMO - totalOcupados;
 
