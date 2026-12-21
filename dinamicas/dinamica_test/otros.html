@@ -1,1063 +1,2746 @@
-<a style="display: flex;
-justify-content: center;align-items: center;
-width: 100%;" href="https://grandaladdin.com/terminos-y-condiciones-tesla/" class="cajun-menu-magic">
+<!-- =========================================================
+     GRAND ALADDIN — PROTECCIÓN DIVI VISUAL BUILDER
+     ========================================================= -->
 
-    <!-- =========================================
-         HUMO
-         ========================================= -->
+<style id="ga-divi-protection">
+    /*
+ * Divi 5 añade .et-vb-app-ancestor al documento del Visual Builder.
+ * Divi 4 usa .et-fb.
+ * Estas reglas son deliberadamente anteriores al splash.
+ */
+    html.et-vb-app-ancestor #ga-age-splash,
+    html.et-fb #ga-age-splash,
+    body.et-fb #ga-age-splash,
+    body.et-vb #ga-age-splash,
+    html.ga-divi-builder #ga-age-splash {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
 
-    <span class="cm-smoke cm-gold"></span>
-    <span class="cm-smoke cm-blue"></span>
-    <span class="cm-smoke cm-red"></span>
+    html.et-vb-app-ancestor body,
+    html.et-fb body,
+    body.et-fb {
+        overflow: auto !important;
+    }
+</style>
+
+<script>
+    (function () {
+        function gaDiviActive() {
+            try {
+                var d = document.documentElement;
+                var b = document.body;
+                var s = window.location.search || "";
+                var h = window.location.href || "";
+
+                if (
+                    d.classList.contains("et-vb-app-ancestor") ||
+                    d.classList.contains("et-fb") ||
+                    (b && (
+                        b.classList.contains("et-fb") ||
+                        b.classList.contains("et-vb")
+                    ))
+                ) return true;
+
+                if (
+                    s.indexOf("et_fb") !== -1 ||
+                    s.indexOf("et_pb_preview") !== -1 ||
+                    h.indexOf("et_fb") !== -1
+                ) return true;
+
+                if (
+                    document.getElementById("et-vb-app") ||
+                    document.getElementById("et-vb-app-frame")
+                ) return true;
+
+                return false;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        window.__GRAND_ALADDIN_DIVI__ = gaDiviActive();
+
+        if (window.__GRAND_ALADDIN_DIVI__) {
+            document.documentElement.classList.add("ga-divi-builder");
+        }
+    })();
+</script>
+
+<!-- =========================================================
+     GRAND ALADDIN
+     SPLASH DE EDAD + BONO DE $30.000
+     ========================================================= -->
+
+<div id="ga-age-splash" aria-modal="true" role="dialog">
+
+    <!-- FONDO -->
+    <div class="ga-splash-bg"></div>
+
+    <div class="ga-light ga-light-1"></div>
+    <div class="ga-light ga-light-2"></div>
+    <div class="ga-light ga-light-3"></div>
+
+    <!-- PARTÍCULAS -->
+    <div class="ga-particles">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>·</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>·</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>·</span>
+        <span>✧</span>
+        <span>✦</span>
+    </div>
+
+    <!-- HUMO -->
+    <div class="ga-smoke-container">
+        <span class="ga-smoke ga-smoke-gold"></span>
+        <span class="ga-smoke ga-smoke-blue"></span>
+        <span class="ga-smoke ga-smoke-red"></span>
+
+        <span class="ga-smoke-cloud ga-cloud-1"></span>
+        <span class="ga-smoke-cloud ga-cloud-2"></span>
+        <span class="ga-smoke-cloud ga-cloud-3"></span>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="ga-splash-content">
+
+        <!-- MARCA -->
+        <div class="ga-brand">
+
+            <div class="ga-brand-line"></div>
+
+            <div class="ga-brand-name">
+                GRAND ALADDIN
+            </div>
+
+            <div class="ga-brand-subtitle">
+                LA MAGIA COMIENZA AQUÍ
+            </div>
+
+        </div>
+
+        <!-- PANTALLA EDAD -->
+        <div id="ga-age-screen" class="ga-screen active">
+
+            <div class="ga-lamp-wrapper">
+
+                <div class="ga-lamp-glow"></div>
+
+                <div class="ga-lamp-smoke"></div>
+
+                <span class="ga-lamp-spark spark-a">✦</span>
+                <span class="ga-lamp-spark spark-b">✧</span>
+                <span class="ga-lamp-spark spark-c">✦</span>
+
+                <img src="https://grandaladdin.com/wp-content/uploads/2026/08/Grand-aladdin-Prestige-Logo.png"
+                    alt="Lámpara mágica Grand Aladdin" class="ga-lamp">
+
+            </div>
+
+            <div class="ga-question">
+
+                <div class="ga-small-title">
+                    BIENVENIDOS
+                </div>
+
+                <h1>
+                    ¿Eres mayor de
+                    <span>18 años?</span>
+                </h1>
+
+                <p>
+                    Para ingresar a Grand Aladdin debes confirmar
+                    que eres mayor de edad.
+                </p>
+
+            </div>
+
+            <div class="ga-age-buttons">
+
+                <button type="button" id="ga-yes" class="ga-btn ga-btn-yes">
+                    <span class="ga-btn-icon">✓</span>
+                    SÍ, SOY MAYOR DE 18 AÑOS
+                </button>
+
+                <button type="button" id="ga-no" class="ga-btn ga-btn-no">
+                    NO, SOY MENOR DE EDAD
+                </button>
+
+            </div>
+
+            <div class="ga-legal">
+                Al ingresar declaras ser mayor de edad.
+            </div>
+
+            <div class="ga-privacy-notice">
+                Este sitio es exclusivo para personas mayores de 18 años.
+                Además, usamos cookies para mejorar tu experiencia.
+                Al continuar navegando, aceptas nuestras políticas y el uso de cookies.
+            </div>
+
+        </div>
+
+        <!-- PANTALLA MENOR -->
+        <div id="ga-underage-screen" class="ga-screen">
+
+            <div class="ga-underage-icon">
+                18+
+            </div>
+
+            <h2>
+                Lo sentimos
+            </h2>
+
+            <p>
+                El acceso a Grand Aladdin está permitido
+                únicamente para personas mayores de 18 años.
+            </p>
+
+            <button type="button" id="ga-back" class="ga-btn ga-btn-no">
+                VOLVER
+            </button>
+
+        </div>
 
 
-    <!-- =========================================
-         NUBES DE HUMO
-         ========================================= -->
 
-    <span class="cm-cloud cm-cloud-1"></span>
-    <span class="cm-cloud cm-cloud-2"></span>
-    <span class="cm-cloud cm-cloud-3"></span>
-    <span class="cm-cloud cm-cloud-4"></span>
-    <span class="cm-cloud cm-cloud-5"></span>
+        <!-- PANTALLA BONO -->
+        <div id="ga-bonus-screen" class="ga-screen">
 
+            <div class="ga-bonus-pretitle">
+                ¡BIENVENIDO A GRAND ALADDIN!
+            </div>
 
-    <!-- =========================================
-         CHISPAS
-         ========================================= -->
+            <div class="ga-bonus-lamp">
 
-    <span class="cm-spark cm-spark-1">✦</span>
-    <span class="cm-spark cm-spark-2">✧</span>
-    <span class="cm-spark cm-spark-3">✦</span>
-    <span class="cm-spark cm-spark-4">✧</span>
-    <span class="cm-spark cm-spark-5">✦</span>
+                <div class="ga-bonus-glow"></div>
 
+                <img src="https://grandaladdin.com/wp-content/uploads/2026/07/Lampara.png" alt="Lámpara mágica">
 
-    <!-- =========================================
-         BOTÓN
-         ========================================= -->
+            </div>
 
-    <span class="cm-inner">
+            <div class="ga-bonus-card">
 
-        <span class="cm-menu-star">✦</span>
+                <div class="ga-bonus-sparkle">
+                    ✦
+                </div>
 
-        <span class="cm-menu-text">
-            Conoce nuestra gran fiesta
-        </span>
+                <div class="ga-bonus-title">
+                    TIENES UN
+                </div>
 
-        <span class="cm-menu-star">✦</span>
+                <div class="ga-bonus-value">
+                    $30.000
+                </div>
 
-    </span>
+                <div class="ga-bonus-label">
+                    BONO DE BIENVENIDA
+                </div>
 
-</a>
+                <div class="ga-bonus-divider"></div>
 
+                <p>
+                    Un bono especial para disfrutar
+                    la experiencia Grand Aladdin.
+                </p>
+
+                <a href="#" id="ga-bonus-button" class="ga-bonus-button">
+                    OBTENER MI BONO
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <button type="button" id="ga-enter" class="ga-enter-button">
+                CONTINUAR AL SITIO
+            </button>
+
+            <div class="ga-bonus-legal">
+                Aplican términos y condiciones de la promoción.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 <style>
-
-/* =========================================================
-   CAJÚN GRILL
-   MENÚ MÁGICO
-   ========================================================= */
-
-
-.cajun-menu-magic {
-
-    position: relative;
-
-    display: inline-flex;
-
-    width: 210px;
-    height: 62px;
-
-    align-items: center;
-    justify-content: center;
-
-    text-decoration: none !important;
-
-    cursor: pointer;
-
-    overflow: visible;
-
-    z-index: 10;
-
-    isolation: isolate;
-
-}
-
-
-/* =========================================================
-   CUERPO DORADO
-   ========================================================= */
-
-
-.cm-inner {
-
-    position: relative;
-
-    z-index: 30;
-
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 10px;
-
-    border-radius: 50px;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #fff6b8 0%,
-            #e9bd3f 20%,
-            #b77b00 45%,
-            #f5d66d 63%,
-            #c58b08 82%,
-            #fff0a0 100%
-        );
-
-    border: 1px solid rgba(255,244,180,.95);
-
-    box-shadow:
-
-        inset 0 1px 2px rgba(255,255,255,.95),
-
-        inset 0 -3px 5px rgba(80,35,0,.28),
-
-        0 0 7px rgba(255,215,80,.8),
-
-        0 0 22px rgba(220,156,11,.48),
-
-        0 0 45px rgba(220,156,11,.18);
-
-    overflow: hidden;
-
-    transition:
-
-        transform .45s ease,
-        box-shadow .45s ease,
-        filter .45s ease;
-
-}
-
-
-/* =========================================================
-   TEXTO MENÚ
-   NEGRO CARBÓN
-   ========================================================= */
-
-
-.cm-menu-text {
-
-    position: relative;
-
-    z-index: 40;
-
-    font-family: "Lato", sans-serif;
-
-    font-size: 15px;
-
-    font-weight: 700;
-
-    letter-spacing: 3px;
-
-    /*
-       NEGRO CARBÓN
-       No es negro puro.
-    */
-
-    color: #242424;
-
-    text-shadow:
-
-        0 1px 0 rgba(255,255,255,.35);
-
-    transition:
-
-        letter-spacing .45s ease,
-        transform .45s ease;
-
-}
-
-
-/* =========================================================
-   ESTRELLAS LATERALES
-   ========================================================= */
-
-
-.cm-menu-star {
-
-    position: relative;
-
-    z-index: 40;
-
-    font-size: 11px;
-
-    color: #fff8c9;
-
-    opacity: .9;
-
-    text-shadow:
-
-        0 0 4px #fff,
-
-        0 0 9px #ffe27a,
-
-        0 0 18px #dc9c0b;
-
-    transition:
-
-        transform .45s ease,
-        opacity .45s ease,
-        text-shadow .45s ease;
-
-}
-
-
-.cm-menu-star:first-child {
-
-    margin-right: 2px;
-
-}
-
-
-.cm-menu-star:last-child {
-
-    margin-left: 2px;
-
-}
-
-
-/* =========================================================
-   HOVER DEL BOTÓN
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-inner {
-
-    transform: scale(1.025);
-
-    filter: brightness(1.1);
-
-    box-shadow:
-
-        inset 0 1px 3px rgba(255,255,255,1),
-
-        inset 0 -3px 5px rgba(80,35,0,.2),
-
-        0 0 10px rgba(255,225,110,1),
-
-        0 0 30px rgba(220,156,11,.9),
-
-        0 0 60px rgba(255,195,40,.5),
-
-        0 0 95px rgba(255,190,30,.18);
-
-}
-
-
-/* =========================================================
-   HOVER TEXTO
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-menu-text {
-
-    letter-spacing: 3.8px;
-
-}
-
-
-/* =========================================================
-   HOVER ESTRELLAS
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-menu-star {
-
-    transform: scale(1.35);
-
-    opacity: 1;
-
-    text-shadow:
-
-        0 0 5px #fff,
-
-        0 0 12px #fff0a0,
-
-        0 0 22px #dc9c0b,
-
-        0 0 35px rgba(255,200,50,.75);
-
-}
-
-
-/* =========================================================
-   ANIMACIÓN ESTRELLAS
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-menu-star:first-child {
-
-    animation:
-        menu-star-pulse 1.8s ease-in-out infinite;
-
-}
-
-
-.cajun-menu-magic:hover .cm-menu-star:last-child {
-
-    animation:
-        menu-star-pulse 1.8s ease-in-out .45s infinite;
-
-}
-
-
-@keyframes menu-star-pulse {
-
-    0%, 100% {
-
-        transform:
-            scale(.9)
-            rotate(0deg);
-
+    ._content_tesla_ga_ {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        height: 100vh;
     }
 
-    50% {
-
-        transform:
-            scale(1.4)
-            rotate(20deg);
-
+    ._content_tesla_ga_ p {
+        position: absolute;
+        z-index: 100;
+        font-size: 100px;
+        top: 0;
+        right: 0;
+        color: #dc9c0bcc;
+        transition: all 0.4s ease;
     }
 
-}
-
-
-/* =========================================================
-   HUMO BASE
-   ========================================================= */
-
-
-.cm-smoke {
-
-    position: absolute;
-
-    pointer-events: none;
-
-    z-index: 1;
-
-    border-radius: 50%;
-
-    opacity: 0;
-
-    filter: blur(21px);
-
-}
-
-
-/* =========================================================
-   HUMO DORADO
-   ========================================================= */
-
-
-.cm-gold {
-
-    width: 160px;
-    height: 115px;
-
-    left: 15px;
-    bottom: -38px;
-
-    background:
-
-        radial-gradient(
-            ellipse at 40% 70%,
-            rgba(255,230,120,.75) 0%,
-            rgba(220,156,11,.46) 30%,
-            rgba(220,156,11,.1) 58%,
-            transparent 78%
-        );
-
-}
-
-
-/* =========================================================
-   HUMO AZUL
-   ========================================================= */
-
-
-.cm-blue {
-
-    width: 150px;
-    height: 115px;
-
-    right: -20px;
-    bottom: -30px;
-
-    background:
-
-        radial-gradient(
-            ellipse at 45% 65%,
-            rgba(30,105,255,.65) 0%,
-            rgba(25,75,220,.32) 35%,
-            transparent 78%
-        );
-
-}
-
-
-/* =========================================================
-   HUMO ROJO
-   ========================================================= */
-
-
-.cm-red {
-
-    width: 135px;
-    height: 110px;
-
-    left: 65px;
-    bottom: -35px;
-
-    background:
-
-        radial-gradient(
-            ellipse at 50% 70%,
-            rgba(245,45,45,.58) 0%,
-            rgba(190,20,30,.28) 38%,
-            transparent 78%
-        );
-
-}
-
-
-/* =========================================================
-   ACTIVACIÓN DEL HUMO
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-smoke {
-
-    opacity: 1;
-
-}
-
-
-.cajun-menu-magic:hover .cm-gold {
-
-    animation:
-        cm-gold-smoke 3.8s ease-out infinite;
-
-}
-
-
-.cajun-menu-magic:hover .cm-blue {
-
-    animation:
-        cm-blue-smoke 4.4s ease-out .4s infinite;
-
-}
-
-
-.cajun-menu-magic:hover .cm-red {
-
-    animation:
-        cm-red-smoke 4s ease-out .8s infinite;
-
-}
-
-
-/* =========================================================
-   NUBES PEQUEÑAS
-   ========================================================= */
-
-
-.cm-cloud {
-
-    position: absolute;
-
-    width: 45px;
-    height: 45px;
-
-    border-radius: 50%;
-
-    z-index: 2;
-
-    pointer-events: none;
-
-    opacity: 0;
-
-    filter: blur(12px);
-
-    background:
-
-        radial-gradient(
-            circle,
-            rgba(255,220,110,.55) 0%,
-            rgba(220,156,11,.18) 40%,
-            transparent 72%
-        );
-
-}
-
-
-.cm-cloud-1 {
-
-    left: 15px;
-    bottom: 5px;
-
-}
-
-
-.cm-cloud-2 {
-
-    left: 55px;
-    bottom: -3px;
-
-}
-
-
-.cm-cloud-3 {
-
-    left: 100px;
-    bottom: 8px;
-
-}
-
-
-.cm-cloud-4 {
-
-    right: 45px;
-    bottom: -3px;
-
-}
-
-
-.cm-cloud-5 {
-
-    right: 10px;
-    bottom: 8px;
-
-}
-
-
-/* =========================================================
-   ACTIVAR NUBES
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-cloud {
-
-    animation:
-        cm-cloud-rise 3.2s ease-out infinite;
-
-}
-
-
-.cajun-menu-magic:hover .cm-cloud-2 {
-
-    animation-delay: .5s;
-
-}
-
-
-.cajun-menu-magic:hover .cm-cloud-3 {
-
-    animation-delay: 1s;
-
-}
-
-
-.cajun-menu-magic:hover .cm-cloud-4 {
-
-    animation-delay: 1.5s;
-
-}
-
-
-.cajun-menu-magic:hover .cm-cloud-5 {
-
-    animation-delay: 2s;
-
-}
-
-
-/* =========================================================
-   HUMO DORADO
-   ========================================================= */
-
-
-@keyframes cm-gold-smoke {
-
-    0% {
-
-        transform:
-            translate(0,15px)
-            scale(.55)
-            rotate(0deg);
-
+    ._content_tesla_ga_ p:hover {
+        cursor: pointer;
+        opacity: 0.7;
+    }
+
+
+
+    .__ga_desk__ {
+        display: flex;
+        width: 950px;
+    }
+
+    .__ga_movil__ {
+        display: none;
+        width: 450px;
+    }
+
+    ._content_tesla_ga_>button {
+        position: absolute;
+        bottom: 70px;
+    }
+
+    @media(max-width: 768px) {
+        .__ga_desk__ {
+            display: none;
+            width: 950px;
+        }
+
+        .__ga_movil__ {
+            display: flex;
+            width: 450px;
+        }
+
+        ._content_tesla_ga_ img {
+            position: relative;
+            bottom: 120px;
+        }
+
+        ._content_tesla_ga_>button {
+            position: absolute;
+            bottom: 250px;
+        }
+    }
+</style>
+
+<style>
+   .scene {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* Pista / Asfalto */
+    .road {
+      position: relative;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(180deg, #1b1f27 0%, #11141a 100%);
+      border-top: 3px solid #2f3747;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    /* Líneas de la carretera */
+    .road-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 200%;
+      height: 6px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        90deg,
+        #f8fafc 0px,
+        #f8fafc 70px,
+        transparent 70px,
+        transparent 140px
+      );
+      opacity: 0.7;
+      animation: roadMove 0.6s linear infinite;
+    }
+
+    .road-line.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes roadMove {
+      from { transform: translate(0, -50%); }
+      to   { transform: translate(-140px, -50%); }
+    }
+
+    /* Contenedor de marcas de llanta */
+    .skid-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .skid-mark {
+      position: absolute;
+      height: 5px;
+      width: 16px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 3px;
+      animation: fadeSkid 2.5s ease-out forwards;
+    }
+
+    @keyframes fadeSkid {
+      0%   { opacity: 0.7; }
+      100% { opacity: 0; }
+    }
+
+    /* Contenedor del Tesla */
+    .car-wrapper {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      width: 300px;
+      height: 110px;
+      transform: translateX(-160vw);
+      will-change: transform;
+      z-index: 5;
+    }
+
+    .car-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+      transition: transform 0.25s ease-out;
+    }
+
+    /* Inclinación al frenar/derrapar y al arrancar */
+    .car-wrapper.drifting .car-body {
+      transform: rotate(3deg) translateY(2px);
+    }
+
+    .car-wrapper.launching .car-body {
+      transform: rotate(-3.5deg) translateY(-1px);
+    }
+
+    /* Ruedas giratorias */
+    .wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .wheel.spinning {
+      animation: spinWheel 0.28s linear infinite;
+    }
+
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Luces */
+    .headlight-beam {
+      position: absolute;
+      right: -120px;
+      bottom: 24px;
+      width: 150px;
+      height: 55px;
+      background: linear-gradient(90deg, rgba(255, 255, 230, 0.55), transparent);
+      clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+      pointer-events: none;
+    }
+
+    .brake-glow {
+      position: absolute;
+      left: -18px;
+      bottom: 36px;
+      width: 30px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 30, 30, 0.95), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .car-wrapper.braking .brake-glow {
+      opacity: 1;
+    }
+
+    /* Partículas de humo */
+    .smoke-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .smoke {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(235, 240, 248, 0.75) 0%, rgba(180, 190, 205, 0.25) 60%, transparent 100%);
+      filter: blur(4px);
+      animation: smokePuff 0.9s ease-out forwards;
+    }
+
+    @keyframes smokePuff {
+      0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-55px, -38px) scale(2.4);
         opacity: 0;
-
+      }
     }
 
-    15% {
-
-        opacity: .72;
-
+    /* Animación principal de posición en bucle */
+    @keyframes teslaLoop {
+      0% {
+        transform: translateX(-140vw);
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* Llega y derrapa hasta el centro */
+      32% {
+        transform: translateX(-50%);
+        animation-timing-function: linear;
+      }
+      /* Se detiene en el medio */
+      65% {
+        transform: translateX(-50%);
+        animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+      }
+      /* Arranca de nuevo y desaparece */
+      100% {
+        transform: translateX(130vw);
+      }
     }
 
-    40% {
+    .car-wrapper.animate {
+      animation: teslaLoop 5.5s infinite;
+    }
+</style>
 
-        transform:
-            translate(-20px,-30px)
-            scale(1.15)
-            rotate(30deg);
+<div class="scene">
+    <div class="smoke-layer" id="smokeLayer"></div>
 
-        opacity: .55;
+    <div class="car-wrapper animate" id="tesla">
+      <div class="car-body">
+        <div class="brake-glow"></div>
+        <div class="headlight-beam"></div>
 
+        <!-- SVG estilo Tesla Model S / 3 -->
+        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="carPaint" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff2e3a" />
+              <stop offset="50%" stop-color="#c00006" />
+              <stop offset="100%" stop-color="#7a0004" />
+            </linearGradient>
+            <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sombra debajo del carro -->
+          <ellipse cx="160" cy="97" rx="135" ry="9" fill="rgba(0,0,0,0.65)" />
+
+          <!-- Carrocería -->
+          <path
+            d="M22,74
+               L20,56
+               Q22,48 38,45
+               L82,40
+               Q115,16 168,16
+               Q214,16 244,41
+               L292,48
+               Q306,52 308,64
+               L306,77
+               Q304,84 292,84
+               L264,84
+               A26,26 0 0 0 212,84
+               L106,84
+               A26,26 0 0 0 54,84
+               L30,84
+               Q22,84 22,74 Z"
+            fill="url(#carPaint)"
+          />
+
+          <!-- Ventanas -->
+          <path
+            d="M94,40
+               Q122,22 168,22
+               Q204,22 232,42
+               L164,42
+               Z"
+            fill="url(#glass)"
+          />
+          <line x1="162" y1="22" x2="156" y2="42" stroke="#111827" stroke-width="4" />
+
+          <!-- Faro trasero -->
+          <rect x="20" y="50" width="14" height="7" rx="3" fill="#ff3b30" />
+          <!-- Faro delantero -->
+          <path d="M276,51 L304,54 Q306,59 298,60 L274,56 Z" fill="#fef08a" />
+
+          <!-- Manija Minimalista -->
+          <rect x="132" y="52" width="14" height="2.5" rx="1" fill="#1f2937" />
+          <rect x="184" y="52" width="14" height="2.5" rx="1" fill="#1f2937" />
+
+          <!-- Rueda trasera -->
+          <g class="wheel spinning" id="wheelRear">
+            <circle cx="80" cy="83" r="21" fill="#0f172a" stroke="#334155" stroke-width="3" />
+            <circle cx="80" cy="83" r="12" fill="#94a3b8" />
+            <line x1="80" y1="71" x2="80" y2="95" stroke="#1e293b" stroke-width="3" />
+            <line x1="68" y1="83" x2="92" y2="83" stroke="#1e293b" stroke-width="3" />
+            <circle cx="80" cy="83" r="4" fill="#c00006" />
+          </g>
+
+          <!-- Rueda delantera -->
+          <g class="wheel spinning" id="wheelFront">
+            <circle cx="238" cy="83" r="21" fill="#0f172a" stroke="#334155" stroke-width="3" />
+            <circle cx="238" cy="83" r="12" fill="#94a3b8" />
+            <line x1="238" y1="71" x2="238" y2="95" stroke="#1e293b" stroke-width="3" />
+            <line x1="226" y1="83" x2="250" y2="83" stroke="#1e293b" stroke-width="3" />
+            <circle cx="238" cy="83" r="4" fill="#c00006" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="road">
+      <div class="skid-layer" id="skidLayer"></div>
+      <div class="road-line" id="roadLine"></div>
+    </div>
+  </div>
+
+  <script>
+    const tesla = document.getElementById("tesla");
+    const wheelRear = document.getElementById("wheelRear");
+    const wheelFront = document.getElementById("wheelFront");
+    const roadLine = document.getElementById("roadLine");
+    const smokeLayer = document.getElementById("smokeLayer");
+    const skidLayer = document.getElementById("skidLayer");
+
+    const DURATION = 5500; // Debe coincidir con 5.5s de CSS
+
+    function spawnSmoke(offsetX = 72) {
+      const rect = tesla.getBoundingClientRect();
+      const sceneRect = document.querySelector(".scene").getBoundingClientRect();
+      const x = rect.left - sceneRect.left + offsetX;
+      const y = rect.bottom - sceneRect.top - 12;
+
+      const puff = document.createElement("div");
+      puff.className = "smoke";
+      const size = 20 + Math.random() * 24;
+      puff.style.width = `${size}px`;
+      puff.style.height = `${size}px`;
+      puff.style.left = `${x}px`;
+      puff.style.top = `${y - size / 2}px`;
+
+      smokeLayer.appendChild(puff);
+      setTimeout(() => puff.remove(), 950);
     }
 
-    70% {
+    function spawnSkid(offsetX = 76) {
+      const rect = tesla.getBoundingClientRect();
+      const roadRect = document.querySelector(".road").getBoundingClientRect();
+      const x = rect.left - roadRect.left + offsetX;
 
-        transform:
-            translate(30px,-70px)
-            scale(1.5)
-            rotate(70deg);
-
-        opacity: .3;
-
+      const mark = document.createElement("div");
+      mark.className = "skid-mark";
+      mark.style.left = `${x}px`;
+      mark.style.top = `42px`;
+      skidLayer.appendChild(mark);
+      setTimeout(() => mark.remove(), 2500);
     }
 
-    100% {
+    function runCycleEffects() {
+      // Fase 1: Entrando (0% -> 18%)
+      tesla.classList.remove("drifting", "braking", "launching");
+      wheelRear.classList.add("spinning");
+      wheelFront.classList.add("spinning");
+      roadLine.classList.remove("paused");
 
-        transform:
-            translate(75px,-115px)
-            scale(1.9)
-            rotate(110deg);
+      // Fase 2: Derrape y frenado llegando al centro (~1.0s -> 1.8s)
+      const driftStart = setTimeout(() => {
+        tesla.classList.add("drifting", "braking");
+        const driftInterval = setInterval(() => {
+          spawnSmoke(68);
+          spawnSkid(72);
+        }, 55);
 
-        opacity: 0;
+        setTimeout(() => clearInterval(driftInterval), 800);
+      }, DURATION * 0.17);
 
+      // Fase 3: Detenido en el medio (~1.8s -> 3.55s)
+      const stopTimer = setTimeout(() => {
+        tesla.classList.remove("drifting");
+        tesla.classList.add("braking");
+        wheelRear.classList.remove("spinning");
+        wheelFront.classList.remove("spinning");
+        roadLine.classList.add("paused");
+      }, DURATION * 0.32);
+
+      // Fase 4: Arranca de nuevo (~3.55s -> 5.5s)
+      const launchTimer = setTimeout(() => {
+        tesla.classList.remove("braking");
+        tesla.classList.add("launching");
+        wheelRear.classList.add("spinning");
+        wheelFront.classList.add("spinning");
+        roadLine.classList.remove("paused");
+
+        const launchSmoke = setInterval(() => {
+          spawnSmoke(68);
+          spawnSkid(72);
+        }, 50);
+
+        setTimeout(() => clearInterval(launchSmoke), 650);
+      }, DURATION * 0.65);
+
+      return () => {
+        clearTimeout(driftStart);
+        clearTimeout(stopTimer);
+        clearTimeout(launchTimer);
+      };
     }
 
-}
+    // Sincronizar con cada vuelta de la animación CSS
+    let cleanup = runCycleEffects();
+    tesla.addEventListener("animationiteration", () => {
+      if (cleanup) cleanup();
+      cleanup = runCycleEffects();
+    });
+  </script>
 
 
-/* =========================================================
-   HUMO AZUL
+<div class="_content_tesla_ga_" id="_content_tesla_ga_">
+    <p id="close_ga_tesla">×</p>
+    <!-- <img class="__ga_desk__" src="https://grandaladdin.com/wp-content/uploads/2026/12/HRZ.png" alt="GrandAladdin"> -->
+    <!-- <img class="__ga_movil__" src="https://grandaladdin.com/wp-content/uploads/2026/12/VRT.png" alt="GrandAladdin"> -->
+    <button onclick="window.location.href='https://grandaladdin.com/terminos-y-condiciones-tesla/'"
+        class="ga-btn-yes">Términos y condiciones</button>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var teslaModal = document.getElementById("_content_tesla_ga_");
+        var closeTeslaBtn = document.getElementById("close_ga_tesla");
+        var TESLA_SESSION_KEY = "grandAladdinTeslaClosed";
+        const currentHash = window.location.href;
+        if (currentHash.includes("wp-admin")) {
+            teslaModal.style.display = "none";
+            return;
+        }
+        if (teslaModal && sessionStorage.getItem(TESLA_SESSION_KEY) === "1") {
+            teslaModal.style.display = "none";
+        }
+
+        if (closeTeslaBtn && teslaModal) {
+            closeTeslaBtn.addEventListener("click", function () {
+                teslaModal.style.display = "none";
+                try {
+                    sessionStorage.setItem(TESLA_SESSION_KEY, "1");
+                } catch (e) {
+                    console.log("SessionStorage no disponible.");
+                }
+            });
+        }
+    });
+</script>
+<style>
+    /* =========================================================
+   RESET
    ========================================================= */
 
-
-@keyframes cm-blue-smoke {
-
-    0% {
-
-        transform:
-            translate(15px,20px)
-            scale(.5);
-
-        opacity: 0;
-
+    #ga-age-splash,
+    #ga-age-splash * {
+        box-sizing: border-box;
     }
 
-    18% {
 
-        opacity: .65;
-
-    }
-
-    45% {
-
-        transform:
-            translate(-30px,-35px)
-            scale(1.2)
-            rotate(-30deg);
-
-        opacity: .48;
-
-    }
-
-    75% {
-
-        transform:
-            translate(-65px,-80px)
-            scale(1.55)
-            rotate(-70deg);
-
-        opacity: .25;
-
-    }
-
-    100% {
-
-        transform:
-            translate(-100px,-120px)
-            scale(1.9)
-            rotate(-110deg);
-
-        opacity: 0;
-
-    }
-
-}
-
-
-/* =========================================================
-   HUMO ROJO
+    /* =========================================================
+   SPLASH PRINCIPAL
    ========================================================= */
 
+    #ga-age-splash {
+        position: fixed;
+        inset: 0;
 
-@keyframes cm-red-smoke {
+        width: 100vw;
+        height: 100vh;
 
-    0% {
+        z-index: 999999;
 
-        transform:
-            translate(0,18px)
-            scale(.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
 
-        opacity: 0;
+        overflow: hidden;
 
+        background: #070707;
+
+        font-family: "Lato", Arial, sans-serif;
+
+        color: #ffffff;
     }
 
-    15% {
 
-        opacity: .65;
-
-    }
-
-    40% {
-
-        transform:
-            translate(18px,-30px)
-            scale(1.2);
-
-        opacity: .48;
-
-    }
-
-    72% {
-
-        transform:
-            translate(-28px,-75px)
-            scale(1.55);
-
-        opacity: .25;
-
-    }
-
-    100% {
-
-        transform:
-            translate(-60px,-115px)
-            scale(1.9);
-
-        opacity: 0;
-
-    }
-
-}
-
-
-/* =========================================================
-   NUBES
+    /* =========================================================
+   FONDO
    ========================================================= */
 
+    .ga-splash-bg {
+        position: absolute;
+        inset: 0;
 
-@keyframes cm-cloud-rise {
+        background:
+            radial-gradient(ellipse at center,
+                rgba(60, 45, 20, .55) 0%,
+                rgba(10, 10, 10, .92) 52%,
+                #030303 100%);
 
-    0% {
+        z-index: 0;
+    }
 
-        transform:
-            translate(0,5px)
-            scale(.35);
+    .ga-splash-bg::after {
+        content: "";
 
-        opacity: 0;
+        position: absolute;
+        inset: 0;
+
+        opacity: .12;
+
+        background-image:
+            radial-gradient(circle at 20% 30%,
+                rgba(255, 255, 255, .12) 0,
+                rgba(255, 255, 255, .12) 1px,
+                transparent 2px);
+
+        background-size: 55px 55px;
+    }
+
+
+    /* =========================================================
+   LUCES
+   ========================================================= */
+
+    .ga-light {
+        position: absolute;
+
+        width: 500px;
+        height: 500px;
+
+        border-radius: 50%;
+
+        filter: blur(100px);
+
+        pointer-events: none;
+
+        opacity: .12;
+    }
+
+    .ga-light-1 {
+        background: #dc9c0bcc;
+
+        top: -250px;
+        left: -180px;
+    }
+
+    .ga-light-2 {
+        background: rgba(30, 80, 220, .55);
+
+        bottom: -280px;
+        right: -180px;
+    }
+
+    .ga-light-3 {
+        background: rgba(170, 25, 35, .45);
+
+        top: 40%;
+        right: -300px;
+    }
+
+
+    /* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+    .ga-splash-content {
+        position: relative;
+
+        z-index: 50;
+
+        width: min(92vw, 720px);
+
+        max-height: 96vh;
+
+        overflow-y: auto;
+
+        text-align: center;
+
+        scrollbar-width: none;
+    }
+
+    .ga-splash-content::-webkit-scrollbar {
+        display: none;
+    }
+
+
+    /* =========================================================
+   MARCA
+   ========================================================= */
+
+    .ga-brand {
+        margin-bottom: 12px;
+    }
+
+    .ga-brand-line {
+        width: 55px;
+        height: 1px;
+
+        margin: 0 auto 12px;
+
+        background:
+            linear-gradient(90deg,
+                transparent,
+                #dc9c0b,
+                transparent);
+    }
+
+    .ga-brand-name {
+        font-family: Georgia, "Times New Roman", serif;
+
+        font-size: 18px;
+
+        letter-spacing: 5px;
+
+        color: #e2b63c;
+    }
+
+    .ga-brand-subtitle {
+        margin-top: 5px;
+
+        font-size: 8px;
+
+        letter-spacing: 3px;
+
+        color: rgba(255, 255, 255, .55);
+    }
+
+
+    /* =========================================================
+   PANTALLAS
+   ========================================================= */
+
+    .ga-screen {
+        display: none;
+
+        animation:
+            ga-fade-in .8s ease both;
+    }
+
+    .ga-screen.active {
+        display: block;
+    }
+
+    @keyframes ga-fade-in {
+
+        from {
+            opacity: 0;
+            transform:
+                translateY(18px) scale(.98);
+        }
+
+        to {
+            opacity: 1;
+            transform:
+                translateY(0) scale(1);
+        }
 
     }
 
-    15% {
 
-        opacity: .55;
+    /* =========================================================
+   LÁMPARA
+   ========================================================= */
+
+    .ga-lamp-wrapper {
+        position: relative;
+
+        width: 190px;
+        height: 125px;
+
+        margin: 0 auto 4px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ga-lamp {
+        position: relative;
+
+        z-index: 10;
+
+        width: 175px;
+
+        height: auto;
+
+        display: block;
+
+        filter:
+            drop-shadow(0 0 10px rgba(220, 156, 11, .28));
+
+        animation:
+            ga-lamp-float 4s ease-in-out infinite;
+    }
+
+    @keyframes ga-lamp-float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
 
     }
 
-    45% {
 
-        transform:
-            translate(-15px,-30px)
-            scale(1.1)
-            rotate(35deg);
+    /* =========================================================
+   BRILLO
+   ========================================================= */
 
-        opacity: .38;
+    .ga-lamp-glow {
+        position: absolute;
+
+        width: 145px;
+        height: 90px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(ellipse,
+                rgba(255, 210, 70, .25),
+                rgba(220, 156, 11, .08) 45%,
+                transparent 75%);
+
+        filter: blur(20px);
+
+        z-index: 1;
+
+        animation:
+            ga-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes ga-glow {
+
+        0%,
+        100% {
+            opacity: .5;
+            transform: scale(.9);
+        }
+
+        50% {
+            opacity: .85;
+            transform: scale(1.08);
+        }
 
     }
 
-    75% {
 
-        transform:
-            translate(20px,-65px)
-            scale(1.55)
-            rotate(80deg);
+    /* =========================================================
+   HUMO DE LÁMPARA
+   ========================================================= */
 
-        opacity: .18;
+    .ga-lamp-smoke {
+        position: absolute;
+
+        width: 120px;
+        height: 70px;
+
+        bottom: 12px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(ellipse,
+                rgba(220, 156, 11, .25),
+                transparent 72%);
+
+        filter: blur(16px);
+
+        opacity: .4;
+
+        z-index: 4;
+
+        animation:
+            ga-lamp-smoke-animation 5s ease-in-out infinite;
+    }
+
+    @keyframes ga-lamp-smoke-animation {
+
+        0% {
+            transform:
+                translateY(10px) scale(.5);
+
+            opacity: 0;
+        }
+
+        25% {
+            opacity: .35;
+        }
+
+        60% {
+            transform:
+                translateY(-25px) translateX(8px) scale(.9);
+
+            opacity: .18;
+        }
+
+        100% {
+            transform:
+                translateY(-55px) translateX(-10px) scale(1.25);
+
+            opacity: 0;
+        }
 
     }
 
-    100% {
 
-        transform:
-            translate(35px,-100px)
-            scale(2);
-
-        opacity: 0;
-
-    }
-
-}
-
-
-/* =========================================================
+    /* =========================================================
    CHISPAS
    ========================================================= */
 
+    .ga-lamp-spark {
+        position: absolute;
 
-.cm-spark {
+        z-index: 15;
 
-    position: absolute;
+        color: #f5d36a;
 
-    z-index: 50;
-
-    pointer-events: none;
-
-    color: #fff5b0;
-
-    font-size: 12px;
-
-    opacity: 0;
-
-    text-shadow:
-
-        0 0 5px #fff,
-
-        0 0 12px #ffe27a,
-
-        0 0 22px #dc9c0b;
-
-}
-
-
-/* Posiciones */
-
-.cm-spark-1 {
-
-    left: 8%;
-    top: 25%;
-
-}
-
-
-.cm-spark-2 {
-
-    left: 28%;
-    top: -8%;
-
-}
-
-
-.cm-spark-3 {
-
-    left: 50%;
-    top: 3%;
-
-}
-
-
-.cm-spark-4 {
-
-    right: 20%;
-    top: 18%;
-
-}
-
-
-.cm-spark-5 {
-
-    right: 5%;
-    bottom: 15%;
-
-}
-
-
-/* =========================================================
-   ACTIVAR CHISPAS
-   ========================================================= */
-
-
-.cajun-menu-magic:hover .cm-spark {
-
-    animation:
-        cm-sparkle 2.6s ease-in-out infinite;
-
-}
-
-
-.cajun-menu-magic:hover .cm-spark-2 {
-
-    animation-delay: .4s;
-
-}
-
-
-.cajun-menu-magic:hover .cm-spark-3 {
-
-    animation-delay: .8s;
-
-}
-
-
-.cajun-menu-magic:hover .cm-spark-4 {
-
-    animation-delay: 1.2s;
-
-}
-
-
-.cajun-menu-magic:hover .cm-spark-5 {
-
-    animation-delay: 1.6s;
-
-}
-
-
-/* =========================================================
-   ANIMACIÓN CHISPAS
-   ========================================================= */
-
-
-@keyframes cm-sparkle {
-
-    0% {
-
-        transform:
-            translate(0,8px)
-            scale(.2)
-            rotate(0deg);
+        font-size: 11px;
 
         opacity: 0;
 
+        text-shadow:
+            0 0 6px #dc9c0b;
     }
 
-    20% {
+    .spark-a {
+        left: 10px;
+        top: 48px;
 
-        opacity: 1;
+        animation:
+            ga-spark 3s ease-out infinite;
+    }
+
+    .spark-b {
+        right: 15px;
+        top: 40px;
+
+        animation:
+            ga-spark 3.5s ease-out 1s infinite;
+    }
+
+    .spark-c {
+        left: 35px;
+        bottom: 20px;
+
+        animation:
+            ga-spark 4s ease-out 1.8s infinite;
+    }
+
+    @keyframes ga-spark {
+
+        0% {
+            opacity: 0;
+
+            transform:
+                translateY(8px) scale(.3) rotate(0deg);
+        }
+
+        30% {
+            opacity: .8;
+        }
+
+        70% {
+            opacity: .3;
+
+            transform:
+                translateY(-25px) scale(1) rotate(90deg);
+        }
+
+        100% {
+            opacity: 0;
+
+            transform:
+                translateY(-45px) scale(.2) rotate(180deg);
+        }
 
     }
 
-    50% {
 
-        transform:
-            translate(8px,-22px)
-            scale(1.2)
-            rotate(90deg);
-
-        opacity: .9;
-
-    }
-
-    80% {
-
-        transform:
-            translate(-5px,-42px)
-            scale(.7)
-            rotate(180deg);
-
-        opacity: .35;
-
-    }
-
-    100% {
-
-        transform:
-            translate(12px,-60px)
-            scale(.1)
-            rotate(270deg);
-
-        opacity: 0;
-
-    }
-
-}
-
-
-/* =========================================================
-   TABLET
+    /* =========================================================
+   PREGUNTA
    ========================================================= */
 
+    .ga-small-title {
+        font-size: 10px;
 
-@media (max-width: 980px) {
+        letter-spacing: 4px;
 
-    .cajun-menu-magic {
+        color: rgba(255, 255, 255, .65);
 
-        width: 190px;
-        height: 57px;
-
+        margin-bottom: 8px;
     }
 
-}
+    .ga-question h1 {
+        margin: 0;
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+        font-weight: 400;
+
+        font-size: clamp(28px, 5vw, 42px);
+
+        line-height: 1.15;
+
+        color: #ffffff;
+    }
+
+    .ga-question h1 span {
+        display: block;
+
+        color: #e2b63c;
+    }
+
+    .ga-question p {
+        max-width: 480px;
+
+        margin: 12px auto 18px;
+
+        font-size: 12px;
+
+        line-height: 1.6;
+
+        color: rgba(255, 255, 255, .58);
+    }
 
 
-/* =========================================================
-   MÓVIL
+    /* =========================================================
+   BOTONES
    ========================================================= */
 
+    .ga-age-buttons {
+        display: flex;
 
-@media (max-width: 767px) {
+        flex-direction: column;
 
-    .cajun-menu-magic {
+        align-items: center;
 
-        width: 180px;
-        height: 54px;
-
+        gap: 9px;
     }
 
-    .cm-menu-text {
+    .ga-btn {
+        border: 0;
+
+        cursor: pointer;
+
+        font-family:
+            "Lato",
+            Arial,
+            sans-serif;
+    }
+
+    .ga-btn-yes {
+        position: relative;
+
+        min-width: 285px;
+
+        padding: 13px 22px;
+
+        border: 1px solid rgba(220, 156, 11, .75);
+
+        border-radius: 3px;
+
+        background:
+            linear-gradient(135deg,
+                rgba(220, 156, 11, .95),
+                rgba(160, 100, 5, .95));
+
+        color: #ffffff;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        letter-spacing: 1.5px;
+
+        box-shadow:
+            0 0 18px rgba(220, 156, 11, .12);
+
+        transition:
+            transform .3s ease,
+            box-shadow .3s ease;
+    }
+
+    .ga-btn-yes:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 0 25px rgba(220, 156, 11, .3);
+    }
+
+    .ga-btn-icon {
+        margin-right: 8px;
 
         font-size: 13px;
-
-        letter-spacing: 2.5px;
-
     }
 
-    .cm-menu-star {
+    .ga-btn-no {
+        padding: 8px 15px;
+
+        background: transparent;
+
+        color: rgba(255, 255, 255, .42);
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .ga-btn-no:hover {
+        color: rgba(255, 255, 255, .75);
+    }
+
+    .ga-legal {
+        margin-top: 13px;
+
+        font-size: 8px;
+
+        letter-spacing: .5px;
+
+        color: rgba(255, 255, 255, .32);
+    }
+
+
+    /* =========================================================
+   AVISO DE EDAD Y COOKIES
+   ========================================================= */
+
+    .ga-privacy-notice {
+        max-width: 520px;
+        margin: 10px auto 0;
+        padding: 0 12px;
+        font-size: 8px;
+        line-height: 1.5;
+        letter-spacing: .1px;
+        color: rgba(255, 255, 255, .38);
+    }
+
+    /* =========================================================
+   MENOR DE EDAD
+   ========================================================= */
+
+    .ga-underage-icon {
+        width: 70px;
+        height: 70px;
+
+        margin: 45px auto 20px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(220, 156, 11, .5);
+
+        border-radius: 50%;
+
+        color: #dc9c0b;
+
+        font-size: 18px;
+    }
+
+    .ga-underage-screen h2 {
+        font-family: Georgia, serif;
+
+        font-size: 30px;
+
+        font-weight: 400;
+
+        margin: 0 0 10px;
+    }
+
+    .ga-underage-screen p {
+        max-width: 420px;
+
+        margin: 0 auto 25px;
+
+        color: rgba(255, 255, 255, .55);
+
+        line-height: 1.6;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+   BONO
+   ========================================================= */
+
+    .ga-bonus-pretitle {
+        margin-top: 5px;
+
+        margin-bottom: 4px;
 
         font-size: 10px;
 
+        letter-spacing: 3px;
+
+        color: #e2b63c;
     }
 
-}
+    .ga-bonus-lamp {
+        position: relative;
+
+        width: 120px;
+        height: 75px;
+
+        margin: 0 auto -3px;
+    }
+
+    .ga-bonus-lamp img {
+        position: relative;
+
+        z-index: 5;
+
+        width: 110px;
+
+        height: auto;
+
+        filter:
+            drop-shadow(0 0 12px rgba(220, 156, 11, .4));
+
+        animation:
+            ga-bonus-lamp 3s ease-in-out infinite;
+    }
+
+    @keyframes ga-bonus-lamp {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-4px);
+        }
+
+    }
+
+    .ga-bonus-glow {
+        position: absolute;
+
+        inset: 10px;
+
+        border-radius: 50%;
+
+        background:
+            radial-gradient(ellipse,
+                rgba(255, 210, 70, .3),
+                transparent 70%);
+
+        filter: blur(14px);
+    }
 
 
-/* =========================================================
-   ACCESIBILIDAD
+    /* =========================================================
+   TARJETA BONO
    ========================================================= */
 
+    .ga-bonus-card {
+        position: relative;
 
-@media (prefers-reduced-motion: reduce) {
+        width: min(90vw, 400px);
 
-    .cajun-menu-magic *,
-    .cajun-menu-magic {
+        margin: 0 auto;
 
-        animation: none !important;
+        padding: 22px 25px 20px;
 
-        transition: none !important;
+        border: 1px solid rgba(220, 156, 11, .65);
+
+        border-radius: 4px;
+
+        background:
+            linear-gradient(145deg,
+                rgba(40, 31, 15, .92),
+                rgba(10, 10, 10, .97));
+
+        box-shadow:
+            0 0 35px rgba(220, 156, 11, .12),
+            inset 0 0 25px rgba(220, 156, 11, .04);
+    }
+
+    .ga-bonus-sparkle {
+        position: absolute;
+
+        top: -11px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 22px;
+        height: 22px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        background: #0b0b0b;
+
+        color: #f5d36a;
+
+        font-size: 16px;
+    }
+
+    .ga-bonus-title {
+        font-size: 10px;
+
+        letter-spacing: 3px;
+
+        color: rgba(255, 255, 255, .65);
+    }
+
+    .ga-bonus-value {
+        margin-top: 3px;
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+        font-size: clamp(46px, 8vw, 64px);
+
+        line-height: 1;
+
+        font-weight: 400;
+
+        color: #e7c45a;
+
+        text-shadow:
+            0 0 10px rgba(220, 156, 11, .25);
+    }
+
+    .ga-bonus-label {
+        margin-top: 6px;
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+
+        font-weight: 700;
+
+        color: #ffffff;
+    }
+
+    .ga-bonus-divider {
+        width: 75px;
+        height: 1px;
+
+        margin: 14px auto;
+
+        background:
+            linear-gradient(90deg,
+                transparent,
+                #dc9c0b,
+                transparent);
+    }
+
+    .ga-bonus-card p {
+        margin: 0 auto 15px;
+
+        max-width: 310px;
+
+        font-size: 11px;
+
+        line-height: 1.5;
+
+        color: rgba(255, 255, 255, .55);
+    }
+
+
+    /* =========================================================
+   BOTÓN BONO
+   ========================================================= */
+
+    .ga-bonus-button {
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 12px;
+
+        min-width: 210px;
+
+        padding: 12px 20px;
+
+        border: 1px solid #dc9c0b;
+
+        border-radius: 3px;
+
+        text-decoration: none !important;
+
+        background:
+            linear-gradient(135deg,
+                #dc9c0b,
+                #a66e06);
+
+        color: #ffffff !important;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        letter-spacing: 1.5px;
+
+        transition:
+            transform .3s ease,
+            box-shadow .3s ease;
+    }
+
+    .ga-bonus-button span {
+        font-size: 15px;
+    }
+
+    .ga-bonus-button:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 0 25px rgba(220, 156, 11, .35);
+    }
+
+
+    /* =========================================================
+   CONTINUAR
+   ========================================================= */
+
+    .ga-enter-button {
+        margin-top: 12px;
+
+        border: 0;
+
+        background: transparent;
+
+        color: rgba(255, 255, 255, .48);
+
+        font-size: 9px;
+
+        letter-spacing: 1.5px;
+
+        cursor: pointer;
+    }
+
+    .ga-enter-button:hover {
+        color: #e2b63c;
+    }
+
+    .ga-bonus-legal {
+        margin-top: 8px;
+
+        font-size: 8px;
+
+        color: rgba(255, 255, 255, .3);
+    }
+
+
+    /* =========================================================
+   PARTÍCULAS
+   ========================================================= */
+
+    .ga-particles {
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 10;
+
+        pointer-events: none;
+    }
+
+    .ga-particles span {
+        position: absolute;
+
+        color: rgba(255, 215, 100, .6);
+
+        font-size: 10px;
+
+        animation:
+            ga-particle-float 6s ease-in-out infinite;
+    }
+
+    .ga-particles span:nth-child(1) {
+        left: 12%;
+        top: 22%;
+    }
+
+    .ga-particles span:nth-child(2) {
+        left: 23%;
+        top: 65%;
+
+        animation-delay: 1s;
+    }
+
+    .ga-particles span:nth-child(3) {
+        left: 78%;
+        top: 25%;
+
+        animation-delay: 2s;
+    }
+
+    .ga-particles span:nth-child(4) {
+        left: 85%;
+        top: 60%;
+
+        animation-delay: 3s;
+    }
+
+    .ga-particles span:nth-child(5) {
+        left: 8%;
+        top: 75%;
+
+        animation-delay: 1.5s;
+    }
+
+    .ga-particles span:nth-child(6) {
+        left: 91%;
+        top: 40%;
+
+        animation-delay: 2.5s;
+    }
+
+    .ga-particles span:nth-child(7) {
+        left: 30%;
+        top: 18%;
+
+        animation-delay: 3.5s;
+    }
+
+    .ga-particles span:nth-child(8) {
+        left: 70%;
+        top: 72%;
+
+        animation-delay: 4s;
+    }
+
+    .ga-particles span:nth-child(9) {
+        left: 17%;
+        top: 43%;
+
+        animation-delay: 2s;
+    }
+
+    .ga-particles span:nth-child(10) {
+        left: 82%;
+        top: 78%;
+
+        animation-delay: 1s;
+    }
+
+    .ga-particles span:nth-child(11) {
+        left: 60%;
+        top: 17%;
+
+        animation-delay: 4s;
+    }
+
+    .ga-particles span:nth-child(12) {
+        left: 40%;
+        top: 80%;
+
+        animation-delay: 2.5s;
+    }
+
+    @keyframes ga-particle-float {
+
+        0%,
+        100% {
+            transform:
+                translateY(0) scale(.7);
+
+            opacity: .15;
+        }
+
+        50% {
+            transform:
+                translateY(-20px) scale(1.15);
+
+            opacity: .7;
+        }
 
     }
 
-}
 
+    /* =========================================================
+   HUMO GENERAL
+   ========================================================= */
+
+    .ga-smoke-container {
+        position: absolute;
+
+        left: 50%;
+        bottom: -30px;
+
+        width: 650px;
+        height: 280px;
+
+        transform: translateX(-50%);
+
+        z-index: 5;
+
+        pointer-events: none;
+    }
+
+    .ga-smoke {
+        position: absolute;
+
+        border-radius: 50%;
+
+        filter: blur(35px);
+
+        opacity: .14;
+    }
+
+    .ga-smoke-gold {
+        width: 330px;
+        height: 150px;
+
+        left: 50%;
+        bottom: 0;
+
+        transform: translateX(-50%);
+
+        background:
+            radial-gradient(ellipse,
+                rgba(255, 215, 80, .5),
+                rgba(220, 156, 11, .15),
+                transparent 75%);
+
+        animation:
+            ga-gold-smoke 8s ease-in-out infinite;
+    }
+
+    .ga-smoke-blue {
+        width: 220px;
+        height: 120px;
+
+        left: 28%;
+        bottom: 5px;
+
+        background:
+            radial-gradient(ellipse,
+                rgba(30, 100, 255, .3),
+                transparent 75%);
+
+        animation:
+            ga-blue-smoke 9s ease-in-out 1.5s infinite;
+    }
+
+    .ga-smoke-red {
+        width: 200px;
+        height: 110px;
+
+        left: 72%;
+        bottom: 5px;
+
+        background:
+            radial-gradient(ellipse,
+                rgba(220, 30, 45, .25),
+                transparent 75%);
+
+        animation:
+            ga-red-smoke 9.5s ease-in-out 2s infinite;
+    }
+
+
+    /* =========================================================
+   ANIMACIONES HUMO
+   ========================================================= */
+
+    @keyframes ga-gold-smoke {
+
+        0% {
+            transform:
+                translate(-50%, 20px) scale(.5) rotate(-5deg);
+
+            opacity: 0;
+        }
+
+        25% {
+            opacity: .18;
+        }
+
+        50% {
+            transform:
+                translate(-42%, -50px) scale(1) rotate(8deg);
+
+            opacity: .13;
+        }
+
+        75% {
+            transform:
+                translate(-60%, -110px) scale(1.3) rotate(-8deg);
+
+            opacity: .07;
+        }
+
+        100% {
+            transform:
+                translate(-45%, -170px) scale(1.6);
+
+            opacity: 0;
+        }
+
+    }
+
+    @keyframes ga-blue-smoke {
+
+        0% {
+            transform:
+                translateY(15px) scale(.4);
+
+            opacity: 0;
+        }
+
+        25% {
+            opacity: .12;
+        }
+
+        55% {
+            transform:
+                translate(-25px, -65px) scale(1);
+
+            opacity: .08;
+        }
+
+        100% {
+            transform:
+                translate(30px, -155px) scale(1.5);
+
+            opacity: 0;
+        }
+
+    }
+
+    @keyframes ga-red-smoke {
+
+        0% {
+            transform:
+                translateY(15px) scale(.4);
+
+            opacity: 0;
+        }
+
+        25% {
+            opacity: .10;
+        }
+
+        55% {
+            transform:
+                translate(25px, -65px) scale(1);
+
+            opacity: .06;
+        }
+
+        100% {
+            transform:
+                translate(-30px, -155px) scale(1.5);
+
+            opacity: 0;
+        }
+
+    }
+
+
+    /* =========================================================
+   ANIMACIÓN AL CONFIRMAR
+   ========================================================= */
+
+    #ga-age-splash.ga-confirming .ga-lamp {
+        animation:
+            ga-magic-burst 1.2s ease-out forwards;
+    }
+
+    #ga-age-splash.ga-confirming .ga-lamp-glow {
+        animation:
+            ga-magic-glow 1.2s ease-out forwards;
+    }
+
+    @keyframes ga-magic-burst {
+
+        0% {
+            transform: scale(1);
+
+            filter:
+                drop-shadow(0 0 10px rgba(220, 156, 11, .3));
+        }
+
+        45% {
+            transform: scale(1.18);
+
+            filter:
+                drop-shadow(0 0 40px rgba(255, 215, 80, .9));
+        }
+
+        100% {
+            transform: scale(1);
+
+            filter:
+                drop-shadow(0 0 15px rgba(220, 156, 11, .5));
+        }
+
+    }
+
+    @keyframes ga-magic-glow {
+
+        0% {
+            transform: scale(.8);
+            opacity: .3;
+        }
+
+        50% {
+            transform: scale(1.8);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: .5;
+        }
+
+    }
+
+
+    /* =========================================================
+   SALIDA
+   ========================================================= */
+
+    #ga-age-splash.ga-hide {
+        animation:
+            ga-splash-out .8s ease forwards;
+    }
+
+    @keyframes ga-splash-out {
+
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+        }
+
+    }
+
+
+    /* =========================================================
+   RESPONSIVE TABLET
+   ========================================================= */
+
+    @media (max-width: 980px) {
+
+        .ga-splash-content {
+            width: min(92vw, 620px);
+        }
+
+        .ga-smoke-container {
+            width: 500px;
+        }
+
+    }
+
+
+    /* =========================================================
+   RESPONSIVE MÓVIL
+   ========================================================= */
+
+    @media (max-width: 767px) {
+
+        .ga-brand {
+            margin-bottom: 5px;
+        }
+
+        .ga-brand-name {
+            font-size: 15px;
+            letter-spacing: 4px;
+        }
+
+        .ga-brand-subtitle {
+            font-size: 7px;
+            letter-spacing: 2px;
+        }
+
+        .ga-lamp-wrapper {
+            width: 155px;
+            height: 105px;
+        }
+
+        .ga-lamp {
+            width: 145px;
+        }
+
+        .ga-question h1 {
+            font-size: 29px;
+        }
+
+        .ga-question p {
+            width: 90%;
+
+            margin-top: 9px;
+            margin-bottom: 14px;
+
+            font-size: 11px;
+        }
+
+        .ga-btn-yes {
+            min-width: 270px;
+
+            font-size: 9px;
+
+            padding: 12px 15px;
+        }
+
+        .ga-bonus-card {
+            width: 90vw;
+
+            padding: 19px 18px;
+        }
+
+        .ga-bonus-value {
+            font-size: 48px;
+        }
+
+        .ga-smoke-container {
+            width: 360px;
+        }
+
+    }
+
+
+    /* =========================================================
+   TELÉFONOS PEQUEÑOS
+   ========================================================= */
+
+    @media (max-height: 700px) {
+
+        .ga-brand {
+            margin-bottom: 0;
+        }
+
+        .ga-lamp-wrapper {
+            transform: scale(.82);
+
+            margin-top: -8px;
+            margin-bottom: -15px;
+        }
+
+        .ga-question h1 {
+            font-size: 25px;
+        }
+
+        .ga-question p {
+            margin-top: 6px;
+            margin-bottom: 10px;
+        }
+
+    }
+
+
+    /* =========================================================
+   REDUCIR MOVIMIENTO
+   ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        #ga-age-splash *,
+        #ga-age-splash {
+            animation-duration: .01ms !important;
+
+            animation-iteration-count: 1 !important;
+
+            transition-duration: .01ms !important;
+        }
+
+    }
 </style>
 
+
+<script>
+
+    (function () {
+
+        /*
+         * =====================================================
+         * GRAND ALADDIN — LÓGICA
+         * =====================================================
+         */
+
+        var splash = document.getElementById("ga-age-splash");
+
+        function gaDiviActive() {
+            try {
+                var html = document.documentElement;
+                var body = document.body;
+                var search = window.location.search || "";
+                var href = window.location.href || "";
+
+                /* Divi 5 — señal oficial del Visual Builder */
+                if (
+                    html.classList.contains("et-vb-app-ancestor")
+                ) return true;
+
+                /* Divi 4 */
+                if (
+                    html.classList.contains("et-fb") ||
+                    (body && body.classList.contains("et-fb"))
+                ) return true;
+
+                /* Señales de URL/preview */
+                if (
+                    search.indexOf("et_fb") !== -1 ||
+                    search.indexOf("et_fb_") !== -1 ||
+                    search.indexOf("et_pb_preview") !== -1 ||
+                    href.indexOf("et_fb") !== -1
+                ) return true;
+
+                /* Contenedores propios del VB */
+                if (
+                    document.getElementById("et-vb-app") ||
+                    document.getElementById("et-vb-app-frame")
+                ) return true;
+
+                return false;
+
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function gaHideForDivi() {
+
+            if (splash) {
+
+                splash.style.setProperty(
+                    "display",
+                    "none",
+                    "important"
+                );
+
+                splash.style.setProperty(
+                    "visibility",
+                    "hidden",
+                    "important"
+                );
+
+                splash.style.setProperty(
+                    "opacity",
+                    "0",
+                    "important"
+                );
+
+                splash.style.setProperty(
+                    "pointer-events",
+                    "none",
+                    "important"
+                );
+            }
+
+            if (document.body) {
+                document.body.style.setProperty(
+                    "overflow",
+                    "auto",
+                    "important"
+                );
+            }
+
+            document.documentElement.style.setProperty(
+                "overflow",
+                "auto",
+                "important"
+            );
+        }
+
+
+        /*
+         * =====================================================
+         * COMPROBACIÓN DIVI INMEDIATA
+         * =====================================================
+         */
+
+        if (gaDiviActive()) {
+            gaHideForDivi();
+            return;
+        }
+
+
+        /*
+         * =====================================================
+         * DIVI 5 PUEDE ACTIVARSE DESPUÉS
+         *
+         * Comprobamos durante 5 segundos y observamos cambios
+         * del documento.
+         * =====================================================
+         */
+
+        var diviChecks = 0;
+
+        var diviTimer = setInterval(
+            function () {
+
+                diviChecks++;
+
+                if (gaDiviActive()) {
+
+                    clearInterval(diviTimer);
+                    gaHideForDivi();
+
+                } else if (diviChecks >= 50) {
+
+                    clearInterval(diviTimer);
+
+                }
+
+            },
+            100
+        );
+
+
+        try {
+
+            var diviObserver =
+                new MutationObserver(
+                    function () {
+
+                        if (gaDiviActive()) {
+
+                            diviObserver.disconnect();
+                            clearInterval(diviTimer);
+                            gaHideForDivi();
+
+                        }
+
+                    }
+                );
+
+            diviObserver.observe(
+                document.documentElement,
+                {
+                    attributes: true,
+                    childList: true,
+                    subtree: true
+                }
+            );
+
+        } catch (e) { }
+
+
+        /*
+         * =====================================================
+         * LÓGICA NORMAL DEL SPLASH
+         * =====================================================
+         */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                if (gaDiviActive()) {
+                    gaHideForDivi();
+                    return;
+                }
+
+                if (!splash) {
+                    return;
+                }
+
+
+                /* =====================================================
+                   CONFIGURACIÓN
+                   ===================================================== */
+
+                /*
+                 * URL REAL DEL BONO.
+                 * Se mantiene # hasta que tengas el enlace definitivo.
+                 */
+                var BONUS_URL = "https://grandaladdin.com/bono-30000";
+
+
+                /*
+                 * EDAD:
+                 * Se recuerda solamente durante la sesión actual.
+                 */
+                var AGE_SESSION_KEY =
+                    "grandAladdinAgeSession";
+
+
+                /*
+                 * BONO:
+                 * Se registra independientemente de la edad.
+                 * Así no se puede volver a ofrecer el bono en cada visita
+                 * desde el mismo navegador.
+                 */
+                var BONUS_CLAIMED_KEY =
+                    "grandAladdinBonusClaimed";
+
+
+                /* =====================================================
+                   ELEMENTOS
+                   ===================================================== */
+
+                var ageScreen =
+                    document.getElementById("ga-age-screen");
+
+                var bonusScreen =
+                    document.getElementById("ga-bonus-screen");
+
+                var underageScreen =
+                    document.getElementById("ga-underage-screen");
+
+                var yesButton =
+                    document.getElementById("ga-yes");
+
+                var noButton =
+                    document.getElementById("ga-no");
+
+                var backButton =
+                    document.getElementById("ga-back");
+
+                var enterButton =
+                    document.getElementById("ga-enter");
+
+                var bonusButton =
+                    document.getElementById("ga-bonus-button");
+
+
+                /*
+                 * Última comprobación antes de bloquear el scroll.
+                 */
+                if (gaDiviActive()) {
+                    gaHideForDivi();
+                    return;
+                }
+
+
+                /* =====================================================
+                   EDAD — SESIÓN
+                   ===================================================== */
+
+                var ageAccepted = false;
+
+                try {
+
+                    ageAccepted =
+                        sessionStorage.getItem(
+                            AGE_SESSION_KEY
+                        ) === "1";
+
+                } catch (error) {
+
+                    console.log(
+                        "SessionStorage no disponible."
+                    );
+
+                }
+
+
+                /* =====================================================
+                   SI YA CONFIRMÓ EN ESTA SESIÓN
+                   ===================================================== */
+
+                if (ageAccepted) {
+
+                    splash.style.display = "none";
+                    splash.style.visibility = "hidden";
+                    splash.style.opacity = "0";
+                    splash.style.pointerEvents = "none";
+
+                    document.body.style.overflow = "";
+
+                    return;
+                }
+
+
+                /* =====================================================
+                   BLOQUEAR SCROLL
+                   ===================================================== */
+
+                document.body.style.overflow = "hidden";
+
+
+                /* =====================================================
+                   SÍ, SOY MAYOR
+                   ===================================================== */
+
+                if (yesButton) {
+
+                    yesButton.addEventListener(
+                        "click",
+                        function () {
+                            document.getElementById("_content_tesla_ga_").style.display = "flex";
+
+                            try {
+
+                                sessionStorage.setItem(
+                                    AGE_SESSION_KEY,
+                                    "1"
+                                );
+
+                            } catch (error) {
+
+                                console.log(
+                                    "No fue posible guardar la sesión."
+                                );
+
+                            }
+
+
+                            splash.classList.add(
+                                "ga-confirming"
+                            );
+
+
+                            setTimeout(
+                                function () {
+
+                                    ageScreen.classList.remove(
+                                        "active"
+                                    );
+
+                                },
+                                650
+                            );
+
+
+                            /*
+                             * El bono se muestra solamente si todavía
+                             * no está registrado como reclamado.
+                             */
+                            var bonusAlreadyClaimed =
+                                false;
+
+                            try {
+
+                                bonusAlreadyClaimed =
+                                    localStorage.getItem(
+                                        BONUS_CLAIMED_KEY
+                                    ) === "1";
+
+                            } catch (error) { }
+
+
+                            setTimeout(
+                                function () {
+
+                                    if (bonusAlreadyClaimed) {
+
+                                        splash.classList.add(
+                                            "ga-hide"
+                                        );
+
+                                        setTimeout(
+                                            function () {
+
+                                                document.body.style.overflow = "";
+                                                splash.style.display = "none";
+
+                                            },
+                                            800
+                                        );
+
+                                        return;
+                                    }
+                                    splash.style.display = "none";
+                                    location.reload();
+                                    bonusScreen.classList.add(
+                                        ""
+                                    );
+
+                                    splash.classList.remove(
+                                        "ga-confirming"
+                                    );
+
+                                },
+                                850
+                            );
+
+                        }
+                    );
+
+                }
+
+
+                /* =====================================================
+                   NO, SOY MENOR
+                   ===================================================== */
+
+                if (noButton) {
+
+                    noButton.addEventListener(
+                        "click",
+                        function () {
+
+                            ageScreen.classList.remove(
+                                "active"
+                            );
+
+                            underageScreen.classList.add(
+                                "active"
+                            );
+
+                        }
+                    );
+
+                }
+
+
+                /* =====================================================
+                   VOLVER
+                   ===================================================== */
+
+                if (backButton) {
+
+                    backButton.addEventListener(
+                        "click",
+                        function () {
+
+                            underageScreen.classList.remove(
+                                "active"
+                            );
+
+                            ageScreen.classList.add(
+                                "active"
+                            );
+
+                        }
+                    );
+
+                }
+
+
+                /* =====================================================
+                   OBTENER BONO
+                   ===================================================== */
+
+                if (bonusButton) {
+
+                    bonusButton.addEventListener(
+                        "click",
+                        function (event) {
+
+                            if (
+                                BONUS_URL === "#" ||
+                                !BONUS_URL
+                            ) {
+
+                                event.preventDefault();
+
+                                try {
+
+                                    localStorage.setItem(
+                                        BONUS_CLAIMED_KEY,
+                                        "1"
+                                    );
+
+                                } catch (error) { }
+
+                                alert(
+                                    "Aquí irá el enlace para reclamar tu bono de $30.000."
+                                );
+
+                                return;
+                            }
+
+
+                            try {
+
+                                localStorage.setItem(
+                                    BONUS_CLAIMED_KEY,
+                                    "1"
+                                );
+
+                            } catch (error) { }
+
+
+                            bonusButton.href =
+                                BONUS_URL;
+
+                        }
+                    );
+
+                }
+
+
+                /* =====================================================
+                   CONTINUAR AL SITIO
+                   ===================================================== */
+
+                if (enterButton) {
+
+                    enterButton.addEventListener(
+                        "click",
+                        function () {
+
+                            splash.classList.add(
+                                "ga-hide"
+                            );
+
+                            setTimeout(
+                                function () {
+
+                                    document.body.style.overflow = "";
+
+                                    splash.style.display = "none";
+
+                                },
+                                800
+                            );
+
+                        }
+                    );
+
+                }
+
+            }
+        );
+
+    })();
+
+</script>

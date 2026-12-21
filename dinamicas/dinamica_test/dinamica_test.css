@@ -1,4 +1,4 @@
-.loader-overlay {
+/* .loader-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -151,4 +151,148 @@ button:hover,
         0 0 30px rgba(220, 156, 11, .9),
         0 0 60px rgba(255, 195, 40, .5),
         0 0 95px rgba(255, 190, 30, .18);
+} */
+
+:root {
+  --duracion-pista: 1.4s;
+  --duracion-rueda: 0.55s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #141824;
+  font-family: system-ui, sans-serif;
+  color: #f3f5f8;
+}
+
+.escena {
+  position: relative;
+  width: min(92vw, 820px);
+  height: 260px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #3b82f6 0%, #93c5fd 68%, #262b38 68%);
+}
+
+.carretera {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 84px;
+  background: repeating-linear-gradient(
+    to right,
+    #facc15 0 48px,
+    transparent 48px 96px
+  ) 0 40px / 96px 8px no-repeat, #262b38;
+  animation: mover-pista var(--duracion-pista) linear infinite;
+}
+
+.carro {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  width: 220px;
+  height: 82px;
+  transform: translateX(-50%);
+  animation: suspension 0.45s ease-in-out infinite;
+}
+
+.techo {
+  position: absolute;
+  left: 46px;
+  top: 4px;
+  width: 112px;
+  height: 36px;
+  background: #ef4444;
+  border-radius: 18px 26px 4px 4px;
+}
+
+.carroceria {
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+  width: 220px;
+  height: 40px;
+  background: #dc2626;
+  border-radius: 14px 20px 10px 10px;
+}
+
+.faro {
+  position: absolute;
+  right: 4px;
+  bottom: 34px;
+  width: 16px;
+  height: 10px;
+  border-radius: 4px;
+  background: #fef08a;
+  transition: box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.carro.luces-on .faro {
+  box-shadow: 18px 0 28px 10px rgba(254, 240, 138, 0.85);
+}
+
+.rueda {
+  position: absolute;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #111827;
+  border: 6px solid #4b5563;
+  animation: girar var(--duracion-rueda) linear infinite;
+}
+
+.rueda::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-left: 3px solid #e5e7eb;
+  border-radius: 50%;
+}
+
+.rueda-izq { left: 26px; }
+.rueda-der { right: 26px; }
+
+.pausado .carretera,
+.pausado .carro,
+.pausado .rueda {
+  animation-play-state: paused;
+}
+
+.controles {
+  margin-top: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+@keyframes mover-pista {
+  to { background-position: -96px 40px; }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes suspension {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -3px); }
 }
