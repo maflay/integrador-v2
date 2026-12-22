@@ -10,7 +10,7 @@ let _currenty_cont_ = document.getElementById("_currenty_cont_");
 function actualizarCuentaRegresiva() {
   const ahora = new Date();
 
-  const fechaLimite = new Date("2026-12-18T23:00:00");
+  const fechaLimite = new Date("2027-03-27T23:00:00");
 
   let dias_pr = document.getElementById("dias_pr");
   let horas_pr = document.getElementById("horas_pr");
