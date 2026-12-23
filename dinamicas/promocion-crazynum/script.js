@@ -448,6 +448,7 @@ function handleSendInfo() {
     valor_8: "",
     valor_9: Promocion,
     valor_10: user.Nombre,
+    valor_11: String(inputEscaneo.value),
   };
   loader.style.display = "flex";
   fetch(url, {
@@ -465,6 +466,7 @@ function handleSendInfo() {
       categoria.value = "";
       casino.value = "";
       numeroInput.value = "";
+      inputEscaneo.value = "";
       categoria.classList.remove("item_disable");
       const contenedor = document.querySelector(".content_numeros_gene");
       contenedor.innerHTML = "";
@@ -1312,6 +1314,7 @@ function envioCoordi() {
     valor_8: "",
     valor_9: Promocion,
     valor_10: user.Nombre,
+    valor_11: String(inputEscaneo.value),
   };
 
   loader.style.display = "flex";
@@ -1327,6 +1330,7 @@ function envioCoordi() {
       cedula_extrang.value = "";
       casino_extrang.value = "";
       categoria.value = "";
+      inputEscaneo.value = "";
       categoria.classList.remove("item_disable");
       document.getElementById("numeroInput").value = "";
       const contenedor = document.querySelector(".content_numeros_gene");
